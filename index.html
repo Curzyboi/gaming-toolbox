@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Gaming Toolbox</title>
+  <style>
+    :root {
+      --bg: #090e1b; --panel: #111a2d; --panel2: #17233a;
+      --line: rgba(151,174,220,.14); --text: #edf2ff; --muted: #91a0bd;
+      --blue: #55a7ff; --purple: #a78bfa; --cyan: #5eead4;
+      --shadow: 0 18px 55px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; color:var(--text); background:
+      radial-gradient(ellipse at 80% -10%, rgba(91,74,190,.23), transparent 38%),
+      radial-gradient(ellipse at 10% 0%, rgba(43,130,220,.16), transparent 35%), var(--bg);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    button { font:inherit; cursor:pointer; }
+    .app { display:grid; grid-template-columns:248px 1fr; min-height:100vh; }
+    aside { padding:25px 17px; border-right:1px solid var(--line); background:rgba(9,14,27,.78); }
+    .brand { display:flex; gap:11px; align-items:center; padding:0 10px 30px; font-weight:800; letter-spacing:.07em; font-size:13px; }
+    .brand-mark { width:35px; height:35px; border-radius:11px; display:grid; place-items:center; background:linear-gradient(135deg,var(--blue),var(--purple)); color:white; font-size:19px; box-shadow:0 7px 24px #527ee755; }
+    .nav-label { color:#64738f; font-size:10px; font-weight:800; letter-spacing:.16em; padding:12px 12px 8px; }
+    .nav { width:100%; border:0; text-align:left; color:var(--muted); background:transparent; padding:11px 12px; border-radius:10px; display:flex; gap:11px; align-items:center; margin:3px 0; }
+    .nav:hover,.nav.active { color:white; background:linear-gradient(90deg,rgba(85,167,255,.16),rgba(167,139,250,.09)); }
+    .nav.active { box-shadow:inset 2px 0 var(--blue); }
+    .nav .ico { width:20px; text-align:center; font-size:17px; }
+    .side-note { margin:35px 5px 0; padding:14px; border:1px solid var(--line); background:#111a2d; border-radius:13px; color:var(--muted); font-size:12px; }
+    main { padding:30px clamp(20px,4vw,58px) 55px; max-width:1500px; width:100%; margin:0 auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:35px; }
+    .eyebrow { color:var(--blue); font-size:10px; font-weight:800; letter-spacing:.19em; text-transform:uppercase; }
+    h1 { font-size:clamp(28px,4vw,42px); line-height:1.12; margin:7px 0 8px; letter-spacing:-.04em; }
+    h2 { font-size:21px; margin:0; letter-spacing:-.02em; }
+    h3 { margin:0; font-size:16px; }
+    p { color:var(--muted); margin:0; }
+    .profile { border:1px solid var(--line); background:rgba(17,26,45,.8); border-radius:999px; padding:7px 12px 7px 7px; display:flex; align-items:center; gap:9px; color:#dce6fb; font-size:12px; }
+    .avatar { width:29px; height:29px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(135deg,#267dc2,#7654c7); }
+    .welcome { margin-bottom:30px; }
+    .welcome p { max-width:650px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:12px; margin:32px 0 15px; }
+    .section-head p { font-size:12px; margin-top:4px; }
+    .game-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; }
+    .game-card { position:relative; overflow:hidden; min-height:220px; border:1px solid var(--line); border-radius:18px; padding:23px; background:linear-gradient(130deg,#172744,#121a30 65%); box-shadow:var(--shadow); }
+    .game-card.poe { background:linear-gradient(130deg,#28213f,#14192d 68%); }
+    .game-card:after { content:""; position:absolute; width:190px;height:190px; border-radius:50%; right:-60px;top:-65px; background:radial-gradient(circle,rgba(85,167,255,.23),transparent 68%); pointer-events:none; }
+    .poe:after { background:radial-gradient(circle,rgba(167,139,250,.26),transparent 68%); }
+    .game-top { display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; }
+    .game-icon { width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#ffffff12;border:1px solid #ffffff1b; }
+    .tag { border:1px solid #7cbcff40; color:#9bcaff; background:#4b9bff13; padding:4px 9px; border-radius:99px; font-size:10px; font-weight:700; }
+    .poe .tag { color:#c6b2ff; border-color:#a78bfa45; background:#a78bfa12; }
+    .game-card h2 { margin-top:20px; font-size:23px; }
+    .game-card p { margin-top:5px; font-size:13px; max-width:370px; }
+    .card-foot { display:flex; align-items:center; justify-content:space-between; margin-top:22px; position:relative; z-index:1; }
+    .link-btn { border:0; color:#b8d9ff; background:transparent; font-weight:700; padding:7px 0; }
+    .poe .link-btn { color:#d0c2ff; }
+    .quick-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+    .quick { border:1px solid var(--line); border-radius:14px; padding:16px; background:rgba(17,26,45,.72); min-height:105px; }
+    .quick .qico { font-size:19px; margin-bottom:8px; }
+    .quick strong { display:block; font-size:13px; }
+    .quick small { color:var(--muted); font-size:11px; }
+    .page-intro { margin-bottom:23px; }
+    .tool-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .tool { border:1px solid var(--line); background:rgba(17,26,45,.8); border-radius:15px; padding:18px; min-height:155px; }
+    .tool .qico { font-size:21px; margin-bottom:12px; }
+    .tool p { font-size:12px; margin:5px 0 14px; }
+    .status { color:#7f91b1; font-size:10px; border:1px solid var(--line); border-radius:99px; padding:4px 8px; display:inline-block; }
+    .status.ready { color:#7ce2c4; border-color:#5eead433; background:#5eead40c; }
+    .empty { padding:26px; border:1px dashed #53617e66; border-radius:14px; color:var(--muted); font-size:13px; }
+    .panel { background:rgba(17,26,45,.8); border:1px solid var(--line); border-radius:15px; padding:19px; }
+    .field { display:flex; flex-direction:column; gap:6px; margin:13px 0; }
+    label { color:#b7c4dc; font-size:12px; }
+    input,textarea { width:100%; border:1px solid #52617d66; background:#0b1222; border-radius:9px; padding:10px 12px; color:var(--text); outline:none; }
+    input:focus,textarea:focus { border-color:var(--blue); }
+    .primary { border:0; border-radius:9px; padding:10px 15px; color:#fff; font-weight:700; background:linear-gradient(100deg,#328de0,#8165dc); }
+    .secondary { border:1px solid var(--line); border-radius:9px; padding:9px 13px; color:#c4d2ea; background:#ffffff08; }
+    .saved-list { margin-top:15px; display:grid; gap:8px; }
+    .saved-item { display:flex; justify-content:space-between; gap:12px; align-items:center; border:1px solid var(--line); border-radius:10px; padding:10px 12px; color:#cbd7ed; font-size:12px; }
+    .muted-btn { border:0; color:#e6a5b4; background:transparent; font-size:11px; }
+    footer { margin-top:45px; color:#65738f; font-size:11px; border-top:1px solid var(--line); padding-top:17px; }
+    @media(max-width:850px) { .app{grid-template-columns:1fr} aside{border-right:0;border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:8px;overflow:auto} .brand{padding:0 10px;white-space:nowrap}.nav-label,.side-note{display:none}.nav{width:auto;white-space:nowrap;margin:0;padding:9px 11px}.nav .ico{display:none} main{padding-top:24px} }
+    @media(max-width:620px) { .game-grid,.tool-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.topbar{margin-bottom:25px}.profile span:last-child{display:none} }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="brand-mark">✦</div><span>GAMING TOOLBOX</span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
+    <div class="nav-label">GAME HUBS</div>
+    <button class="nav" data-page="wow"><span class="ico">⚔</span>WoW Forever</button>
+    <button class="nav" data-page="poe"><span class="ico">◈</span>Path of Exile 2</button>
+    <div class="nav-label">PERSONAL</div>
+    <button class="nav" data-page="notes"><span class="ico">▤</span>My Notes</button>
+    <div class="side-note">Your personal space for game references, plans, and useful utilities. More tools can be added as you need them.</div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <div class="eyebrow">PERSONAL GAMING WORKSPACE</div>
+      <div class="profile"><div class="avatar">P</div><span>Player workspace</span></div>
+    </div>
+    <div id="content"></div>
+    <footer>GAMING TOOLBOX <span style="float:right">Personal project · Your data stays in this browser</span></footer>
+  </main>
+</div>
+<script>
+const content = document.getElementById('content');
+const navButtons = [...document.querySelectorAll('.nav')];
+const toolSets = {
+  wow: [
+    ['⚔','Character & Gear Tracker','Keep a record of your character, equipment, and upgrade goals.','Planned'],
+    ['🏆','Pre-BiS / BiS Database','Organize gear targets by slot, source, and priority.','Planned'],
+    ['✦','Talent Builds','Save talent setups and notes for different situations.','Planned'],
+    ['📊','Stat Comparison','Compare equipment and see how your stats change.','Planned'],
+    ['⛏','Profession Tracker','Track profession levels, recipes, and materials.','Planned'],
+    ['🪙','Gold Farming Calculator','Record farming sessions and calculate gold per hour.','Planned']
+  ],
+  poe: [
+    ['🧭','Build Planner','Keep build ideas, goals, and progression notes together.','Planned'],
+    ['◇','Skill Gem Reference','Organize skill and support gem combinations.','Planned'],
+    ['🛡','Equipment Tracker','Record gear, important modifiers, and upgrade targets.','Planned'],
+    ['📈','Currency Tracker','Track currency values and your own trade notes.','Planned'],
+    ['✧','Passive Skill Notes','Save passive tree plans and progression reminders.','Planned'],
+    ['⚒','Crafting Reference','Keep crafting methods and useful recipes handy.','Planned']
+  ]
+};
+function home() {
+  return `<section class="welcome"><div class="eyebrow">YOUR WORKSPACE</div><h1>Welcome back, Player.</h1><p>Your personal command center for the games you play. Choose a game to open its hub, or jump into your notes.</p></section>
+  <div class="section-head"><div><h2>Your games</h2><p>Two worlds. One toolbox.</p></div><span class="tag">2 GAME HUBS</span></div>
+  <div class="game-grid">
+    <article class="game-card"><div class="game-top"><div class="game-icon">⚔️</div><span class="tag">GAME HUB</span></div><h2>World of Warcraft Forever</h2><p>Character planning, gear progression, talents, professions, and farming references.</p><div class="card-foot"><span style="color:#8294b4;font-size:11px">6 tool ideas</span><button class="link-btn" onclick="show('wow')">Open WoW hub →</button></div></article>
+    <article class="game-card poe"><div class="game-top"><div class="game-icon">◈</div><span class="tag">GAME HUB</span></div><h2>Path of Exile 2</h2><p>Build planning, skill references, equipment goals, currency, and crafting notes.</p><div class="card-foot"><span style="color:#8294b4;font-size:11px">6 tool ideas</span><button class="link-btn" onclick="show('poe')">Open PoE 2 hub →</button></div></article>
+  </div>
+  <div class="section-head"><div><h2>Quick access</h2><p>Personal utilities for your gaming sessions.</p></div></div>
+  <div class="quick-grid">
+    <div class="quick"><div class="qico">▤</div><strong>My Notes</strong><small>Save game reminders and ideas</small></div>
+    <div class="quick"><div class="qico">🔖</div><strong>Coming next</strong><small>Favorite tools and references</small></div>
+    <div class="quick"><div class="qico">⚙</div><strong>Local saving</strong><small>Notes stay in this browser</small></div>
+  </div>`;
+}
+function gamePage(game) {
+  const isWow = game === 'wow';
+  const title = isWow ? 'World of Warcraft Forever' : 'Path of Exile 2';
+  const subtitle = isWow ? 'Azeroth toolkit · Character progression and game references' : 'Wraeclast toolkit · Builds, skills, equipment, and crafting';
+  const items = toolSets[game];
+  return `<div class="page-intro"><div class="eyebrow">${isWow?'AZEROTH TOOLKIT':'WRAECLAST TOOLKIT'}</div><h1>${title}</h1><p>${subtitle}</p></div>
+    <div class="section-head"><div><h2>Tool collection</h2><p>These are the first tools we'll build. Pick one to help prioritize the next development step.</p></div></div>
+    <div class="tool-grid">${items.map((t,i)=>`<article class="tool"><div class="qico">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p><span class="status">${t[3]}</span></article>`).join('')}</div>
+    <div class="section-head"><div><h2>Game notes</h2><p>Keep useful details for ${title} in one place.</p></div></div>
+    <div class="panel"><div class="field"><label for="${game}-note">New note</label><textarea id="${game}-note" rows="3" placeholder="Add a build idea, gear target, farming route, or reminder..."></textarea></div><button class="primary" onclick="saveNote('${game}')">Save note</button><div id="${game}-saved" class="saved-list">${renderNotes(game)}</div></div>`;
+}
+function getNotes() { try { return JSON.parse(localStorage.getItem('gamingToolboxNotes') || '[]'); } catch { return []; } }
+function renderNotes(scope) {
+  const notes = getNotes().filter(n=>n.scope===scope);
+  if (!notes.length) return '<p style="font-size:12px;margin-top:12px">No notes saved yet.</p>';
+  return notes.map(n=>`<div class="saved-item"><span>${escapeHtml(n.text)}</span><button class="muted-btn" onclick="deleteNote(${n.id},'${scope}')">Delete</button></div>`).join('');
+}
+function escapeHtml(s) { return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function saveNote(scope) {
+  const field = document.getElementById(scope+'-note'); const value = field.value.trim(); if (!value) return;
+  const notes = getNotes(); notes.unshift({id:Date.now(),scope,text:value}); localStorage.setItem('gamingToolboxNotes',JSON.stringify(notes)); field.value=''; document.getElementById(scope+'-saved').innerHTML=renderNotes(scope);
+}
+function deleteNote(id,scope) { const notes=getNotes().filter(n=>n.id!==id); localStorage.setItem('gamingToolboxNotes',JSON.stringify(notes)); document.getElementById(scope+'-saved').innerHTML=renderNotes(scope); }
+function notesPage() {
+  return `<div class="page-intro"><div class="eyebrow">PERSONAL LIBRARY</div><h1>My Notes</h1><p>A shared notebook for reminders, ideas, and things worth remembering across your games.</p></div>
+  <div class="panel"><div class="field"><label for="general-note">New note</label><textarea id="general-note" rows="4" placeholder="Write a reminder, a build idea, a useful link description, or anything else..."></textarea></div><button class="primary" onclick="saveGeneralNote()">Save note</button><div id="general-saved" class="saved-list">${renderNotes('general')}</div></div>
+  <p style="font-size:11px;margin-top:15px">Notes are stored locally in this browser. They do not sync between devices yet.</p>`;
+}
+function saveGeneralNote() { const f=document.getElementById('general-note'); const value=f.value.trim(); if(!value)return; const n=getNotes(); n.unshift({id:Date.now(),scope:'general',text:value}); localStorage.setItem('gamingToolboxNotes',JSON.stringify(n)); f.value=''; document.getElementById('general-saved').innerHTML=renderNotes('general'); }
+function show(page) {
+  navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  content.innerHTML = page==='home'?home():page==='notes'?notesPage():gamePage(page);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+navButtons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+show('home');
+</script>
+</body>
+</html>
