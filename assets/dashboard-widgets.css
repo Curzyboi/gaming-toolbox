@@ -1,0 +1,100 @@
+.dashboard-widgets { display:grid; grid-template-columns:minmax(230px, .8fr) minmax(0, 1.2fr); gap:16px; margin-top:20px; }
+.dashboard-widgets .widget { min-width:0; }
+.widget-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+.widget-head h2 { font-size:19px; margin:0; }
+.widget-button, .widget-dialog button { border:1px solid var(--line); border-radius:8px; background:#19263a; color:#c6dcfa; padding:6px 10px; font:inherit; font-size:12px; cursor:pointer; }
+.widget-button:hover, .widget-dialog button:hover { border-color:var(--blue); }
+.weather-current { display:flex; align-items:center; gap:12px; margin:8px 0; }
+.weather-temp { font-size:36px; font-weight:700; line-height:1; color:#e7f1ff; }
+.weather-description { color:#c5d7ec; font-size:14px; }
+.widget-muted, .widget-credit { color:var(--muted); font-size:12px; line-height:1.5; }
+.widget-credit { margin-top:12px; font-size:11px; }
+.widget-credit a { color:#a8d2ff; }
+.widget-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.weather-search, .widget-dialog form { display:grid; gap:9px; }
+.weather-search { margin-top:10px; }
+.widget-input { width:100%; min-width:0; padding:8px 10px; background:#101a2b; color:#e7f1ff; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:13px; }
+.weather-results { display:grid; gap:5px; }
+.weather-results button { text-align:left; }
+.shortcut-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(94px,1fr)); gap:9px; }
+.shortcut-tile { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:78px; padding:8px; background:#19263a; border:1px solid var(--line); border-radius:11px; color:#e0ebff; text-decoration:none; text-align:center; font-size:12px; overflow-wrap:anywhere; }
+.shortcut-tile:hover { background:#22334b; border-color:var(--blue); }
+.shortcut-icon { display:grid; place-items:center; width:31px; height:31px; border-radius:8px; background:#283a55; color:#bcd9ff; font-weight:700; font-size:14px; }
+.shortcut-add { border-style:dashed; background:transparent; color:var(--muted); cursor:pointer; font:inherit; font-size:12px; }
+.widget-dialog { width:min(92vw,380px); color:#e0ebff; background:#142034; border:1px solid var(--line); border-radius:16px; padding:20px; }
+.widget-dialog::backdrop { background:#050b16aa; }
+.widget-dialog h2 { margin:0 0 12px; font-size:20px; }
+.widget-dialog label { display:grid; gap:5px; font-size:13px; color:#c5d7ec; }
+.widget-dialog .widget-actions { justify-content:flex-end; }
+.widget-error { color:#f4c47a; font-size:12px; }
+@media(max-width:700px) { .dashboard-widgets { grid-template-columns:1fr; } }
+
+/* Centered homepage */
+.home-layout .home-hero { text-align:center; gap:8px; margin:clamp(24px,5vh,64px) 0 24px; }
+.home-layout .hero-clock { color:#eef4ff; font-size:clamp(48px,8vw,92px); font-weight:650; line-height:1.04; letter-spacing:-.065em; font-variant-numeric:tabular-nums; }
+.home-layout .home-date { font-size:clamp(16px,2.2vw,24px); color:#b7c9e4; }
+.weather-slot { width:min(100%,640px); }
+.weather-slot .home-panel { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 10px; padding:0; border:0; background:transparent; }
+.weather-slot .widget-head { order:1; margin:0; }
+.weather-slot .widget-head h2 { display:none; }
+.weather-slot #weather-output { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:4px 9px; }
+.weather-slot #weather-output p { margin:0; }
+.weather-slot .weather-current { margin:0; gap:6px; }
+.weather-slot .weather-temp { font-size:24px; }
+.weather-slot .weather-description { font-size:16px; }
+.weather-slot .widget-actions { order:2; margin:0; }
+.weather-slot .widget-button { background:transparent; padding:3px 7px; font-size:11px; }
+.weather-slot #weather-config { order:3; flex-basis:100%; max-width:340px; text-align:left; }
+.weather-slot .widget-credit { order:4; flex-basis:100%; margin:0; font-size:10px; }
+.home-layout .home-search { width:min(100%,640px); max-width:640px; margin:0 auto 34px; padding:7px 8px 7px 18px; border-radius:16px; }
+.home-layout .home-search button { padding:9px 16px; }
+.recent-heading { font-size:21px; margin:0 0 12px; }
+.home-layout #dashboard-widgets { display:block; margin-top:20px; }
+@media(max-width:520px) {
+  .home-layout .home-hero { margin-top:20px; }
+  .weather-slot #weather-output { gap:5px; }
+}
+
+/* Neutral charcoal surfaces */
+.widget-button, .widget-dialog button { background:#38383d; color:#e0e0e5; }
+.widget-input { background:#303034; color:#f0f0f2; }
+.shortcut-tile { background:#38383d; color:#f0f0f2; }
+.shortcut-tile:hover { background:#414146; }
+.shortcut-icon { background:#48484e; color:#e0e0e5; }
+.shortcut-add { background:transparent; }
+.widget-dialog { background:#303034; color:#f0f0f2; }
+
+/* Quiet navigation and compact shortcuts */
+.settings-nav { display:none; }
+body.home-mode .settings-nav { display:grid; place-items:center; position:absolute; right:18px; top:50%; transform:translateY(-50%); width:32px; height:32px; border:0; border-radius:8px; background:transparent; color:var(--muted); font-size:19px; }
+body.home-mode aside { position:relative; }
+body.home-mode .nav, body.home-mode .friends-nav { font-size:13px; color:var(--muted); }
+body.home-mode .nav.active, body.home-mode .nav:hover, body.home-mode .friends-nav:hover { background:#38383d; color:var(--text); box-shadow:none; }
+body.home-mode .brand { color:var(--muted); font-size:11px; }
+body.home-mode .brand-mark { width:26px; height:26px; box-shadow:none; }
+.home-layout .hero-clock { font-weight:350; letter-spacing:-.055em; }
+.home-layout .home-search { width:min(100%,720px); max-width:720px; border-radius:24px; margin-bottom:14px; }
+.home-layout .home-search button { border-radius:18px; background:#444449; border-color:#505056; color:var(--text); }
+.home-layout #dashboard-widgets { margin:0 auto 34px; width:100%; }
+#dashboard-widgets .home-panel { background:transparent; border:0; padding:0; }
+#dashboard-widgets .widget-head { display:none; }
+#dashboard-widgets.editing-shortcuts .widget-head { display:flex; justify-content:center; }
+#dashboard-widgets .shortcut-grid { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 14px; }
+#dashboard-widgets .shortcut-tile { min-height:64px; width:76px; padding:4px 2px; background:transparent; border:1px solid transparent; border-radius:10px; color:var(--muted); font-size:11px; gap:4px; }
+#dashboard-widgets .shortcut-tile:hover { border-color:var(--line); background:#333337; color:var(--text); }
+#dashboard-widgets .shortcut-icon { width:38px; height:38px; border-radius:11px; background:#38383d; font-size:17px; }
+.shortcut-icon img { width:27px; height:27px; object-fit:contain; }
+.settings-list { display:grid; gap:10px; }
+.settings-list label { display:grid; gap:5px; }
+.settings-list .settings-check { display:flex; align-items:center; gap:8px; }
+.settings-check input { width:auto; }
+.settings-dialog .settings-list button { text-align:left; }
+.weather-slot .has-location #weather-settings, .weather-slot .widget-actions { display:none; }
+.home-layout .home-feed { background:#303034; border-color:#3e3e43; }
+.home-feed [aria-live] > .home-update,
+.home-feed [aria-live] > .update-hotfix,
+.home-feed [aria-live] > .update-release { background:#353538; border:1px solid #45454a; border-left:2px solid #626269; }
+.home-feed [aria-live] > .home-update.has-new-update { border-color:#8ab4f8; }
+@media(max-width:850px) {
+  body.home-mode .settings-nav { position:static; transform:none; flex-shrink:0; }
+}

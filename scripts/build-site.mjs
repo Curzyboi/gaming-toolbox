@@ -47,7 +47,8 @@ try {
   await mkdir(output);
   await mkdir(join(output, 'assets'));
   for (const file of ['index.html', 'assets/wow-official.png', 'assets/poe-official.png',
-    'friends-gear.html', 'assets/friends-gear.css', 'assets/friends-gear.js', 'assets/site-updated.js']) {
+    'friends-gear.html', 'assets/friends-gear.css', 'assets/friends-gear.js', 'assets/site-updated.js',
+    'assets/dashboard-widgets.css', 'assets/dashboard-widgets.js']) {
     await copyFile(join(root, file), join(output, file));
   }
   const gearDir = 'data/wow-forever-gear';
