@@ -1,9 +1,6 @@
 (function () {
   'use strict';
-  const DEFAULT_LINKS = [
-    { name:'WoW Forever', url:'https://wowforeverclasses.com/updates' },
-    { name:'PoE 2', url:'https://pathofexile2.com/community/patch-notes' }
-  ];
+  const DEFAULT_LINKS = [];
   const WMO = {
     0:'Clear sky', 1:'Mostly clear', 2:'Partly cloudy', 3:'Overcast',
     45:'Fog', 48:'Freezing fog', 51:'Light drizzle', 53:'Drizzle', 55:'Heavy drizzle',
@@ -11,6 +8,35 @@
     66:'Freezing rain', 67:'Freezing rain', 71:'Light snow', 73:'Snow', 75:'Heavy snow',
     77:'Snow grains', 80:'Light showers', 81:'Rain showers', 82:'Heavy showers',
     85:'Snow showers', 86:'Heavy snow showers', 95:'Thunderstorm', 96:'Thunderstorm with hail', 99:'Thunderstorm with hail'
+  };
+  function weatherCondition(code, isDay) {
+    const label = code === 0 ? (isDay ? 'Sunny' : 'Clear') :
+      code === 1 ? (isDay ? 'Mostly sunny' : 'Mostly clear') : WMO[code] || 'Current conditions';
+    const icon = code === 0 || code === 1 ? (isDay ? 'sun' : 'moon') :
+      code === 2 ? (isDay ? 'partly-sunny' : 'partly-night') : code === 3 ? 'cloud' :
+      code >= 95 ? 'storm' : (code >= 71 && code <= 77) || code === 85 || code === 86 ? 'snow' :
+      code >= 51 && code <= 82 ? 'rain' : 'fog';
+    return { label, icon };
+  }
+  function forecastDays(data) {
+    const daily = data?.daily;
+    if (!Array.isArray(daily?.time)) return [];
+    return daily.time.slice(0, 5).map((date, i) => ({
+      date,
+      code:daily.weather_code?.[i],
+      high:daily.temperature_2m_max?.[i], low:daily.temperature_2m_min?.[i]
+    }));
+  }
+  const WEATHER_PATHS = {
+    sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2',
+    moon:'M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z',
+    cloud:'M7 18h11a4 4 0 0 0 .5-8 6.5 6.5 0 0 0-12.2 1.5A3.3 3.3 0 0 0 7 18Z',
+    'partly-sunny':'M12 2v2 M4 5l2 2 M2 11h2 M18 5l-2 2 M8 11a4 4 0 0 1 8-1 M9 20h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.2A3 3 0 0 0 9 20Z',
+    'partly-night':'M14 3a6 6 0 0 0-6 8 M8 20h11a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.2A3 3 0 0 0 8 20Z',
+    rain:'M6 14h12a4 4 0 0 0 .5-8 6.5 6.5 0 0 0-12.2 1.5A3.3 3.3 0 0 0 6 14Z M8 17l-1 3 M13 17l-1 3 M18 17l-1 3',
+    snow:'M6 13h12a4 4 0 0 0 .5-8A6.5 6.5 0 0 0 6.3 6.5 3.3 3.3 0 0 0 6 13Z M8 17v4 M6 19h4 M16 17v4 M14 19h4',
+    storm:'M6 13h12a4 4 0 0 0 .5-8A6.5 6.5 0 0 0 6.3 6.5 3.3 3.3 0 0 0 6 13Z M13 14l-4 5h4l-2 4 6-7h-4l2-2',
+    fog:'M4 9h16 M2 13h20 M5 17h14'
   };
   function safeUrl(value) {
     try {
@@ -26,7 +52,7 @@
       Number.isFinite(p.latitude) && Math.abs(p.latitude) <= 90 &&
       Number.isFinite(p.longitude) && Math.abs(p.longitude) <= 180;
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { safeUrl, validPlace, WMO };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { safeUrl, validPlace, WMO, weatherCondition, forecastDays };
   if (typeof document === 'undefined') return;
 
   let memory = {};
@@ -45,6 +71,44 @@
     if (text != null) el.textContent = text;
     if (className) el.className = className;
     return el;
+  }
+  function weatherIcon(name) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'weather-symbol');
+    svg.setAttribute('aria-hidden', 'true');
+    function shape(tag, attrs) {
+      const node = document.createElementNS(ns, tag);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      svg.append(node);
+    }
+    const path = (d, fill, stroke = 'none', width = 1.6) =>
+      shape('path', { d, fill, stroke, 'stroke-width':width, 'stroke-linecap':'round', 'stroke-linejoin':'round' });
+    const sun = (cx, cy, radius) => {
+      shape('circle', { cx, cy, r:radius + 1, fill:'#f59e0b' });
+      shape('circle', { cx, cy, r:radius, fill:'#ffbf32' });
+    };
+    const cloud = () => {
+      path('M6.5 19h11a4.3 4.3 0 0 0 .2-8.6 6.2 6.2 0 0 0-11.7 1.7A3.5 3.5 0 0 0 6.5 19Z', '#aab8c7');
+      path('M6.5 17.9h11a3.7 3.7 0 0 0 .2-7.4A5.8 5.8 0 0 0 6.4 12a3 3 0 0 0 .1 5.9Z', '#e4eaf1');
+    };
+    if (name === 'sun') {
+      path('M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2', 'none', '#f9b72d', 1.7);
+      sun(12, 12, 5);
+    } else if (name === 'moon') path(WEATHER_PATHS.moon, '#c5d4ec');
+    else if (name === 'partly-sunny' || name === 'partly-night') {
+      if (name === 'partly-sunny') sun(8, 8, 4.5);
+      else path('M12 3a6 6 0 1 0 2 10A7 7 0 0 1 12 3Z', '#c5d4ec');
+      cloud();
+    } else if (name === 'cloud') cloud();
+    else if (name === 'rain' || name === 'snow' || name === 'storm') {
+      path('M6 14h12a4 4 0 0 0 .5-8A6.5 6.5 0 0 0 6.3 7.5 3.3 3.3 0 0 0 6 14Z', '#c7d2df');
+      if (name === 'rain') path('M8 17l-1 4 M13 17l-1 4 M18 17l-1 4', 'none', '#65b8f5', 2);
+      if (name === 'snow') path('M8 17v5 M5.5 19.5h5 M16 17v5 M13.5 19.5h5', 'none', '#bce5ff', 1.5);
+      if (name === 'storm') path('M13 14l-4 5h4l-2 4 6-7h-4l2-2Z', '#ffbf32');
+    } else path(WEATHER_PATHS.fog, 'none', '#aab8c7', 2);
+    return svg;
   }
   function button(text, action, className = 'widget-button') {
     const el = element('button', text, className);
@@ -68,6 +132,14 @@
     links = links.filter(l => !(l.name.trim().toLowerCase() === 'google' && /^https?:\/\/(?:www\.)?google\.com\/?$/i.test(safeUrl(l.url))));
     save('links', links);
     save('googleShortcutRemoved', true);
+  }
+  if (!read('gameDefaultsRemoved', false)) {
+    links = links.filter(l => !(
+      (l.name === 'WoW Forever' && safeUrl(l.url) === 'https://wowforeverclasses.com/updates') ||
+      (l.name === 'PoE 2' && safeUrl(l.url) === 'https://pathofexile2.com/community/patch-notes')
+    ));
+    save('links', links);
+    save('gameDefaultsRemoved', true);
   }
   let weatherCache = null;
   let weatherRequest = 0;
@@ -205,15 +277,7 @@
       const tile = editing ? button('', () => openShortcut(index), 'shortcut-tile') : element('a', null, 'shortcut-tile');
       if (!editing) { tile.href = safeUrl(link.url); tile.target = '_blank'; tile.rel = 'noopener noreferrer'; }
       const icon = element('span', null, 'shortcut-icon');
-      const hostname = new URL(safeUrl(link.url)).hostname;
-      const image = hostname === 'wowforeverclasses.com' ? './assets/wow-official.png' :
-        hostname === 'pathofexile2.com' ? './assets/poe-official.png' : null;
-      if (image) {
-        const img = element('img');
-        img.src = image;
-        img.alt = '';
-        icon.append(img);
-      } else icon.textContent = hostname === 'www.google.com' || hostname === 'google.com' ? 'G' : link.name.slice(0, 2).toUpperCase();
+      icon.textContent = link.name.slice(0, 2).toUpperCase();
       tile.append(icon, element('span', link.name));
       if (editing) tile.setAttribute('aria-label', 'Edit ' + link.name);
       grid.append(tile);
@@ -267,7 +331,7 @@
       { timeout:10000, maximumAge:300000 }
     );
   }
-  async function loadWeather() {
+  async function loadWeather(force = false) {
     if (!root?.isConnected) return;
     const output = get('weather-output');
     output.closest('section').classList.toggle('has-location', !!place);
@@ -279,20 +343,36 @@
     const request = ++weatherRequest;
     function display(data) {
       const current = data.current;
-      const daily = data.daily;
       if (!current || !Number.isFinite(current.temperature_2m)) throw Error();
-      const row = element('div', null, 'weather-current');
       const suffix = unit === 'fahrenheit' ? '°F' : '°C';
-      row.append(element('span', Math.round(current.temperature_2m) + suffix, 'weather-temp'),
-        element('span', WMO[current.weather_code] || 'Current conditions', 'weather-description'));
-      output.replaceChildren(element('p', place.name, 'widget-muted'), row);
-      const high = daily?.temperature_2m_max?.[0], low = daily?.temperature_2m_min?.[0];
-      const details = [];
-      if (Number.isFinite(high) && Number.isFinite(low)) details.push('High ' + Math.round(high) + suffix + ' · Low ' + Math.round(low) + suffix);
-      if (Number.isFinite(current.relative_humidity_2m)) details.push('Humidity ' + current.relative_humidity_2m + '%');
-      output.append(element('p', details.join('  |  '), 'widget-muted'));
+      const currentCondition = weatherCondition(current.weather_code, current.is_day === 1);
+      const currentRow = element('div', null, 'weather-current');
+      currentRow.append(weatherIcon(currentCondition.icon),
+        element('span', Math.round(current.temperature_2m) + suffix, 'weather-temp'),
+        element('span', currentCondition.label, 'weather-description'),
+        element('span', place.name.split(',')[0], 'widget-muted'));
+      const days = forecastDays(data);
+      const grid = element('div', null, 'forecast-grid');
+      for (const [index, day] of days.entries()) {
+        const date = new Date(day.date + 'T12:00:00');
+        const label = index === 0 ? 'Today' : Number.isFinite(date.getTime())
+          ? new Intl.DateTimeFormat(undefined, { weekday:'short' }).format(date) : 'Forecast';
+        const condition = weatherCondition(day.code, true);
+        const tile = element('div', null, 'forecast-tile');
+        tile.append(element('div', label, 'forecast-day'), weatherIcon(condition.icon),
+          element('span', condition.label, 'widget-sr-only'));
+        if (Number.isFinite(day.high) && Number.isFinite(day.low)) {
+          const range = element('div', null, 'forecast-range');
+          range.append(element('span', Math.round(day.high) + '°', 'forecast-high'),
+            element('span', Math.round(day.low) + '°', 'forecast-low'));
+          range.setAttribute('aria-label', 'High ' + Math.round(day.high) + suffix + ', low ' + Math.round(day.low) + suffix);
+          tile.append(range);
+        }
+        grid.append(tile);
+      }
+      output.replaceChildren(currentRow, ...(days.length ? [grid] : []));
     }
-    if (weatherCache && Date.now() - weatherCache.at < 900000) {
+    if (!force && weatherCache && Date.now() - weatherCache.at < 900000) {
       display(weatherCache.data);
       return;
     }
@@ -301,8 +381,8 @@
       const url = new URL('https://api.open-meteo.com/v1/forecast');
       url.search = new URLSearchParams({
         latitude:String(place.latitude), longitude:String(place.longitude),
-        current:'temperature_2m,relative_humidity_2m,weather_code',
-        daily:'temperature_2m_max,temperature_2m_min', temperature_unit:unit, timezone:'auto', forecast_days:'1'
+        current:'temperature_2m,weather_code,is_day', daily:'weather_code,temperature_2m_max,temperature_2m_min',
+        temperature_unit:unit, timezone:'auto', forecast_days:'5'
       });
       const response = await fetch(url, { signal:AbortSignal.timeout(12000) });
       if (!response.ok) throw Error();
@@ -317,7 +397,7 @@
   window.initDashboardWidgets = mount;
   mount();
   setInterval(() => {
-    if (document.visibilityState === 'visible' && document.getElementById('dashboard-widgets')) loadWeather();
+    if (document.visibilityState === 'visible' && document.getElementById('dashboard-widgets')) loadWeather(true);
   }, 900000);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && document.getElementById('dashboard-widgets')) loadWeather();

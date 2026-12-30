@@ -41,6 +41,24 @@
 .weather-slot #weather-output p { margin:0; }
 .weather-slot .weather-current { margin:0; gap:6px; }
 .weather-slot .weather-temp { font-size:24px; }
+.weather-slot .weather-symbol { color:var(--muted); width:23px; height:23px; flex:none; }
+.weather-slot .weather-range { white-space:nowrap; }
+.weather-slot .home-panel { width:100%; }
+.weather-slot #weather-output { width:100%; display:flex; flex-direction:column; gap:7px; }
+.forecast-location { color:var(--muted); font-size:12px; }
+.forecast-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; width:min(100%,305px); }
+.forecast-tile { display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 2px; border:1px solid var(--line); border-radius:8px; background:var(--panel); text-align:center; }
+.forecast-day { font-size:10px; font-weight:500; color:var(--text); }
+.forecast-tile .weather-symbol { width:23px; height:23px; margin:1px 0; }
+.forecast-range { display:flex; gap:3px; font-size:10px; line-height:1.2; }
+.forecast-high { color:var(--text); }
+.forecast-low { color:var(--muted); }
+.widget-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.weather-slot .weather-current .weather-symbol { width:22px; height:22px; }
+@media(max-width:380px) {
+  .forecast-grid { gap:4px; }
+  .forecast-tile { padding:5px 1px; }
+}
 .weather-slot .weather-description { font-size:16px; }
 .weather-slot .widget-actions { order:2; margin:0; }
 .weather-slot .widget-button { background:transparent; padding:3px 7px; font-size:11px; }

@@ -41,7 +41,7 @@ let lastPublishedBuild = null;
 window.refreshSiteStatus = async () => {
   const time = document.getElementById('site-updated');
   const checked = document.getElementById('feeds-checked');
-  if (!time && !checked) return;
+  if (!time && !checked && !document.getElementById('home-wow-feed')) return;
   try {
     const response = await fetch('./site-info.json?t=' + Date.now(), { cache: 'no-store', signal:AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error('Unavailable');
@@ -92,7 +92,9 @@ window.refreshSiteStatus = async () => {
   }
 };
 window.refreshSiteStatus();
-setInterval(() => { if (document.getElementById('feed-health')) window.refreshSiteStatus(); }, 300000);
+setInterval(() => {
+  if (document.getElementById('feed-health') || document.getElementById('home-wow-feed')) window.refreshSiteStatus();
+}, 300000);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') window.refreshSiteStatus();
 });

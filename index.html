@@ -7,388 +7,133 @@
   <title>Dashboard</title>
   <style>
     :root {
-      --bg: #2a2a2e; --panel: #303034; --panel2: #38383d;
-      --line: rgba(230,230,240,.15); --text: #f0f0f2; --muted: #b0b0ba;
-      --blue: #8ab4f8; --purple: #b8a3e3; --cyan: #8fc9b8;
-      --shadow: 0 18px 55px rgba(0,0,0,.28);
+      --bg:#2a2a2e; --panel:#303034; --panel2:#38383d;
+      --line:rgba(230,230,240,.15); --text:#f0f0f2; --muted:#b0b0ba;
+      --blue:#8ab4f8; --purple:#b8a3e3; --cyan:#8fc9b8;
     }
-    * { box-sizing: border-box; }
-    body { margin:0; min-height:100vh; color:var(--text); background:var(--bg);
-      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-    button { font:inherit; cursor:pointer; }
-    .app { display:grid; grid-template-columns:248px 1fr; min-height:100vh; }
-    aside { padding:25px 17px; border-right:1px solid var(--line); background:rgba(9,14,27,.78); }
-    .brand { display:flex; gap:11px; align-items:center; padding:0 10px 30px; font-weight:800; letter-spacing:.07em; font-size:13px; }
-    .brand-mark { width:35px; height:35px; border-radius:11px; display:grid; place-items:center; background:linear-gradient(135deg,var(--blue),var(--purple)); color:white; font-size:19px; box-shadow:0 7px 24px #527ee755; }
-    .nav-label { color:#64738f; font-size:10px; font-weight:800; letter-spacing:.16em; padding:12px 12px 8px; }
-    .nav { width:100%; border:0; text-align:left; color:var(--muted); background:transparent; padding:11px 12px; border-radius:10px; display:flex; gap:11px; align-items:center; margin:3px 0; }
-    .nav:hover,.nav.active { color:white; background:linear-gradient(90deg,rgba(85,167,255,.16),rgba(167,139,250,.09)); }
-    .nav.active { box-shadow:inset 2px 0 var(--blue); }
-    .nav .ico { width:20px; text-align:center; font-size:17px; }
-    .friends-nav { display:flex; align-items:center; gap:11px; padding:11px 12px; margin:3px 0; border-radius:10px; color:var(--muted); text-decoration:none; white-space:nowrap; }
-    .friends-nav:hover,.friends-nav:focus-visible { color:white; background:rgba(85,167,255,.12); }
-    @media(max-width:850px) { .friends-nav { padding:9px 11px; margin:0; } }
-    .side-note { margin:35px 5px 0; padding:14px; border:1px solid var(--line); background:#111a2d; border-radius:13px; color:var(--muted); font-size:12px; }
-    main { padding:30px clamp(20px,4vw,58px) 55px; max-width:1500px; width:100%; margin:0 auto; }
-    .topbar { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:35px; }
-    .eyebrow { color:var(--blue); font-size:10px; font-weight:800; letter-spacing:.19em; text-transform:uppercase; }
-    h1 { font-size:clamp(28px,4vw,42px); line-height:1.12; margin:7px 0 8px; letter-spacing:-.04em; }
-    h2 { font-size:21px; margin:0; letter-spacing:-.02em; }
-    h3 { margin:0; font-size:16px; }
-    p { color:var(--muted); margin:0; }
-    .profile { border:1px solid var(--line); background:rgba(17,26,45,.8); border-radius:999px; padding:7px 12px 7px 7px; display:flex; align-items:center; gap:9px; color:#dce6fb; font-size:12px; }
-    .avatar { width:29px; height:29px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(135deg,#267dc2,#7654c7); }
-    .welcome { margin-bottom:30px; }
-    .welcome p { max-width:650px; }
-    .section-head { display:flex; justify-content:space-between; align-items:end; gap:12px; margin:32px 0 15px; }
-    .section-head p { font-size:12px; margin-top:4px; }
-    .game-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; }
-    .game-card { position:relative; overflow:hidden; min-height:220px; border:1px solid var(--line); border-radius:18px; padding:23px; background:linear-gradient(130deg,#172744,#121a30 65%); box-shadow:var(--shadow); }
-    .game-card.poe { background:linear-gradient(130deg,#28213f,#14192d 68%); }
-    .game-card:after { content:""; position:absolute; width:190px;height:190px; border-radius:50%; right:-60px;top:-65px; background:radial-gradient(circle,rgba(85,167,255,.23),transparent 68%); pointer-events:none; }
-    .poe:after { background:radial-gradient(circle,rgba(167,139,250,.26),transparent 68%); }
-    .game-top { display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; }
-    .game-icon { width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#ffffff12;border:1px solid #ffffff1b; }
-    .tag { border:1px solid #7cbcff40; color:#9bcaff; background:#4b9bff13; padding:4px 9px; border-radius:99px; font-size:10px; font-weight:700; }
-    .poe .tag { color:#c6b2ff; border-color:#a78bfa45; background:#a78bfa12; }
-    .game-card h2 { margin-top:20px; font-size:23px; }
-    .game-card p { margin-top:5px; font-size:13px; max-width:370px; }
-    .card-foot { display:flex; align-items:center; justify-content:space-between; margin-top:22px; position:relative; z-index:1; }
-    .link-btn { border:0; color:#b8d9ff; background:transparent; font-weight:700; padding:7px 0; }
-    .poe .link-btn { color:#d0c2ff; }
-    .quick-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
-    .quick { border:1px solid var(--line); border-radius:14px; padding:16px; background:rgba(17,26,45,.72); min-height:105px; }
-    .quick .qico { font-size:19px; margin-bottom:8px; }
-    .quick strong { display:block; font-size:13px; }
-    .quick small { color:var(--muted); font-size:11px; }
-    .page-intro { margin-bottom:23px; }
-    .tool-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-    .tool { border:1px solid var(--line); background:rgba(17,26,45,.8); border-radius:15px; padding:18px; min-height:155px; }
-    .tool .qico { font-size:21px; margin-bottom:12px; }
-    .tool p { font-size:12px; margin:5px 0 14px; }
-    .status { color:#7f91b1; font-size:10px; border:1px solid var(--line); border-radius:99px; padding:4px 8px; display:inline-block; }
-    .status.ready { color:#7ce2c4; border-color:#5eead433; background:#5eead40c; }
-    .empty { padding:26px; border:1px dashed #53617e66; border-radius:14px; color:var(--muted); font-size:13px; }
-    .panel { background:rgba(17,26,45,.8); border:1px solid var(--line); border-radius:15px; padding:19px; }
-    .update-list { display:grid; gap:12px; }
-    .update-card { border:1px solid var(--line); background:rgba(17,26,45,.8); border-radius:14px; padding:18px; }
-    .update-card:first-child { border-color:#55a7ff66; background:linear-gradient(120deg,#172744,#111a2d); }
-    .update-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; color:var(--muted); font-size:12px; }
-    .update-card p { margin:7px 0; font-size:14px; }
-    .update-card a { color:#a8d2ff; font-size:13px; text-decoration:none; }
-    .update-card a:hover { text-decoration:underline; }
-    .field { display:flex; flex-direction:column; gap:6px; margin:13px 0; }
-    label { color:#b7c4dc; font-size:12px; }
-    input,textarea { width:100%; border:1px solid #52617d66; background:#0b1222; border-radius:9px; padding:10px 12px; color:var(--text); outline:none; }
-    input:focus,textarea:focus { border-color:var(--blue); }
-    .primary { border:0; border-radius:9px; padding:10px 15px; color:#fff; font-weight:700; background:linear-gradient(100deg,#328de0,#8165dc); }
-    .secondary { border:1px solid var(--line); border-radius:9px; padding:9px 13px; color:#c4d2ea; background:#ffffff08; }
-    .saved-list { margin-top:15px; display:grid; gap:8px; }
-    .saved-item { display:flex; justify-content:space-between; gap:12px; align-items:center; border:1px solid var(--line); border-radius:10px; padding:10px 12px; color:#cbd7ed; font-size:12px; }
-    .muted-btn { border:0; color:#e6a5b4; background:transparent; font-size:11px; }
-    footer { margin-top:45px; color:#65738f; font-size:11px; border-top:1px solid var(--line); padding-top:17px; }
-    @media(max-width:850px) { .app{grid-template-columns:1fr} aside{border-right:0;border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:8px;overflow:auto} .brand{padding:0 10px;white-space:nowrap}.nav-label,.side-note{display:none}.nav{width:auto;white-space:nowrap;margin:0;padding:9px 11px}.nav .ico{display:none} main{padding-top:24px} }
-    @media(max-width:620px) { .game-grid,.tool-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.topbar{margin-bottom:25px}.profile span:last-child{display:none} }
-  body.home-mode .app { grid-template-columns:1fr; grid-template-rows:auto 1fr; }
-body.home-mode aside {
-  display:flex; align-items:center; justify-content:safe center; gap:8px; padding:6px 20px;
-  border-right:0; border-bottom:1px solid var(--line); overflow:auto;
-}
-body.home-mode .brand { padding:0 18px 0 0; white-space:nowrap; }
-body.home-mode .brand-mark { width:30px; height:30px; border-radius:9px; font-size:17px; }
-body.home-mode .nav { width:auto; white-space:nowrap; margin:0; padding:7px 11px; }
-body.home-mode .friends-nav { margin:0; padding:7px 11px; }
-body.home-mode .nav,body.home-mode .friends-nav {
-  transition:background-color .18s ease, color .18s ease, box-shadow .18s ease;
-}
-body.home-mode .friends-nav:hover { background:#55a7ff18; }
-.nav:focus-visible,.friends-nav:focus-visible,.home-game:focus-visible {
-  outline:2px solid var(--blue); outline-offset:3px;
-}
-body.home-mode .nav-label,body.home-mode .side-note,body.home-mode .topbar { display:none; }
-body.home-mode main { max-width:1240px; padding:30px 20px 40px; }
-body.home-mode footer { margin-top:28px; }
-.home-hero { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:30px; }
-.home-hero h1 { font-size:clamp(34px,5vw,56px); margin:5px 0; }
-.home-hero p { font-size:15px; line-height:1.6; }
-.home-date { padding:9px 14px; border:1px solid var(--line); border-radius:99px; color:var(--muted); font-size:13px; white-space:nowrap; }
-.home-date time { color:#e4edff; font-variant-numeric:tabular-nums; }
-.home-search { display:flex; align-items:center; gap:10px; max-width:680px; margin:0 0 12px; padding:7px 8px 7px 16px; border:1px solid var(--line); border-radius:14px; background:rgba(17,26,45,.82); }
-.home-search:focus-within { border-color:#68aaff; }
-.home-search input { flex:1; min-width:0; border:0; outline:none; background:transparent; color:#e4edff; font:inherit; padding:9px 0; }
-.home-search button { border:1px solid #55a7ff45; border-radius:9px; background:#55a7ff18; color:#b8d9ff; padding:9px 15px; font:inherit; cursor:pointer; }
-.home-search button:focus-visible { outline:2px solid #68aaff; outline-offset:2px; }
-.home-section-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
-.home-section-head span { color:var(--muted); font-size:12px; }
-.update-source-link { display:inline-block; text-decoration:none; white-space:nowrap; font-size:13px; }
-.update-source-link:hover { border-color:var(--blue); color:var(--text); }
-.home-games { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-.home-game {
-  text-align:left; display:flex; align-items:center; gap:16px; padding:19px;
-  border:1px solid #55a7ff45; border-radius:16px; color:var(--text);
-  background:linear-gradient(120deg,#1c3355,#121c30); min-height:100px;
-  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-}
-.home-game:hover { border-color:var(--blue); transform:translateY(-2px); box-shadow:0 7px 20px #0003; }
-.home-game.poe-home { background:linear-gradient(120deg,#312747,#181b31); border-color:#a78bfa45; }
-.home-game.poe-home:hover { border-color:#a78bfa; }
-.home-game-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:14px; background:#ffffff12; font-size:25px; }
-.home-game-icon img { width:38px; height:38px; object-fit:contain; }
-.nav-game-icon { display:block; width:20px; height:20px; object-fit:contain; }
-.nav .ico:has(.nav-game-icon) { display:grid; place-items:center; }
-.home-game-info { display:grid; gap:2px; }
-.home-game-info small { font-size:10px; letter-spacing:.14em; color:#a8cbff; font-weight:800; }
-.home-game-info strong { font-size:21px; }
-.home-game-info strong { line-height:1.3; }
-.home-game-info > span { font-size:13px; color:var(--muted); }
-.game-new { margin-left:7px; vertical-align:middle; }
-.game-new[hidden] { display:none; }
-.home-arrow { margin-left:auto; color:#b8d9ff; font-size:20px; }
-.home-columns { margin-top:20px; }
-.home-stack,.home-feeds { display:grid; gap:16px; }
-.home-feeds { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
-.feed-credit { margin-top:12px; font-size:11px; color:var(--muted); }
-.feed-credit a { color:#a8d2ff; }
-.feed-status { display:flex; align-items:center; flex-wrap:wrap; gap:7px 10px; margin:0 0 24px; font-size:12px; }
-.feed-health { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:99px; padding:3px 9px; color:#b2bfd5; }
-.feed-health::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
-.feed-health[data-state="healthy"] { color:#87ddba; background:#5eead40c; border-color:#5eead43d; }
-.feed-health[data-state="warning"] { color:#f4c47a; background:#f4c47a0d; border-color:#f4c47a45; }
-.feed-status a { color:#a8d2ff; }
-.home-panel { border:1px solid var(--line); background:rgba(17,26,45,.82); border-radius:16px; padding:20px; }
-.home-panel h2 { margin:3px 0 8px; }
-.home-panel .home-section-head h2 { margin:2px 0 0; line-height:1.25; font-size:22px; }
-.home-panel .home-section-head { margin-bottom:15px; }
-.home-update { border-top:1px solid var(--line); padding:15px 0; }
-.home-update:last-child { padding-bottom:0; }
-.home-update time { color:var(--muted); font-size:12px; }
-.home-update h3 { margin:3px 0; }
-.home-update a { color:#a8d2ff; text-decoration:none; }
-.home-update a:hover { text-decoration:underline; }
-.home-update p,.home-muted,.home-char p { font-size:13px; }
-.home-feed [aria-live] > .home-update {
-  border:1px solid #55a7ff40; border-left:3px solid #6aafff;
-  border-radius:12px; padding:15px 16px; margin-top:14px;
-  background:linear-gradient(115deg,#55a7ff12,#ffffff03);
-}
-.home-feed [aria-live] > .update-hotfix {
-  border-color:#5eead42e; border-left-color:#70cbb8;
-  background:linear-gradient(115deg,#5eead40c,#ffffff03);
-}
-.home-feed [aria-live] > .update-release {
-  border-color:#a78bfa45; border-left-color:#a78bfa;
-  background:linear-gradient(115deg,#a78bfa14,#ffffff03);
-}
-.home-feed [aria-live] > .home-update.has-new-update {
-  box-shadow:0 0 0 1px #55a7ff26;
-}
-.home-feed .home-update h3 { font-size:18px; line-height:1.35; margin:9px 0 6px; letter-spacing:-.015em; }
-.home-feed .home-update p { line-height:1.55; color:#aab9d2; }
-.home-feed .home-update time { font-size:11px; }
-.home-feed .update-line { gap:7px 9px; }
-.home-feed .home-update a:focus-visible,.home-feed .mark-feed-read:focus-visible {
-  outline:2px solid var(--blue); outline-offset:3px; border-radius:3px;
-}
-.home-feed .feed-history .home-update { padding:10px 0; }
-.home-feed .feed-history .home-update h3 { font-size:15px; margin:4px 0; }
-.home-feed .mark-feed-read { margin:10px 0 0 auto; }
-.update-group + .update-group { margin-top:17px; }
-.group-title { color:#bdcce4; font-size:13px; font-weight:700; margin:12px 0 8px; }
-.update-line { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
-.update-kind { border:1px solid var(--line); border-radius:99px; padding:2px 8px; font-size:10px; font-weight:700; }
-.kind-patch { color:#a8d2ff; background:#55a7ff14; border-color:#55a7ff45; }
-.kind-hotfix { color:#8cddc7; background:#5eead40c; border-color:#5eead433; }
-.update-new { color:#b8d9ff; background:#55a7ff24; border:1px solid #55a7ff55; border-radius:99px; padding:2px 8px; font-size:10px; font-weight:750; }
-.has-new-update { border-top-color:#55a7ff66; }
-.mark-feed-read { display:block; margin:8px 0 4px auto; padding:4px 9px; border:1px solid var(--line); border-radius:7px; background:transparent; color:var(--muted); font-size:11px; cursor:pointer; }
-.mark-feed-read:hover { color:var(--text); border-color:var(--blue); }
-.feed-history { margin-top:14px; border-top:1px solid var(--line); }
-.feed-history summary { display:flex; align-items:center; gap:6px; padding:11px 0 0; color:#a8d2ff; cursor:pointer; font-size:13px; list-style:none; }
-.feed-history summary::-webkit-details-marker { display:none; }
-.feed-history summary::before { content:'▸'; }
-.feed-history[open] summary::before { content:'▾'; }
-.feed-history summary:focus-visible { outline:2px solid var(--blue); outline-offset:4px; border-radius:3px; }
-.feed-history .history-open,.feed-history[open] .history-closed { display:none; }
-.feed-history[open] .history-open { display:inline; }
-.history-count { color:var(--muted); font-size:12px; }
-.feed-history[open] summary { margin-bottom:12px; }
-.group-empty { font-size:12px; margin:6px 0 12px; }
-.home-muted,.home-char { margin:7px 0 13px; }
-.home-char strong { font-size:19px; }
-.wow-character-panel { margin-top:20px; }
-.home-notes { margin-top:16px; }
-.home-note-line { padding:8px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
-.home-note-line small { color:var(--cyan); margin-right:7px; }
-@media(max-width:760px) {
-  .home-feeds { grid-template-columns:1fr; }
-  .home-hero { align-items:flex-start; flex-direction:column; }
-  body.home-mode .nav .ico { display:none; }
-}
-@media(max-width:520px) {
-  .home-games { grid-template-columns:1fr; }
-  body.home-mode .brand span { display:none; }
-  .home-panel { padding:15px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .home-game,body.home-mode .nav,body.home-mode .friends-nav { transition:none; }
-  .home-game:hover { transform:none; }
-}
-/* Compact homepage layout */
-body.home-mode { background:var(--bg); }
-body.home-mode aside { background:#242427; }
-.home-panel { background:var(--panel); }
-.home-search { background:var(--panel2); }
-body.home-mode main { max-width:1040px; padding:24px 20px 32px; }
-.home-layout .home-hero { flex-direction:column; align-items:center; justify-content:center; gap:5px; margin:0 0 15px; }
-.home-layout .home-hero h1 { font-size:24px; letter-spacing:-.035em; margin:0; }
-.home-layout .home-date { padding:0; border:0; font-size:12px; }
-.home-layout .home-search { margin:0 auto 25px; width:min(100%,560px); max-width:560px; padding:4px 5px 4px 14px; border-radius:12px; }
-.home-layout .home-search button { padding:7px 13px; border-radius:8px; }
-.home-layout .home-columns { margin-top:0; }
-.home-panel .game-new { margin-left:6px; font-size:10px; letter-spacing:normal; }
-.home-layout .home-panel { padding:17px; }
-.home-layout .home-panel .home-section-head { margin-bottom:10px; }
-.home-layout .home-panel .home-section-head h2 { font-size:19px; }
-.home-layout .feed-status { justify-content:center; margin:20px 0 0; }
-body.home-mode main { display:flex; flex-direction:column; }
-body.home-mode #content,.home-layout { display:flex; flex-direction:column; flex:1; }
-.home-layout .feed-status { margin-top:auto; padding-top:24px; }
-body.home-mode footer { margin-top:16px; }
-body:not(.home-mode) footer { display:none; }
-body.home-mode footer .feed-status { display:flex; justify-content:center; margin:0; padding:0; }
-@media(max-width:420px) {
-  body.home-mode main { padding:18px 14px 28px; }
-}
-
-.nav-game-icon,.home-game-icon img{filter:grayscale(1) brightness(1.3)}
-</style>
-<link rel="stylesheet" href="./assets/dashboard-widgets.css">
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--text); font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    button,input,select { font:inherit; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+    p { margin:0; color:var(--muted); }
+    aside { display:flex; align-items:center; justify-content:safe center; gap:8px; padding:6px 54px; background:#242427; border-bottom:1px solid var(--line); overflow:auto; position:relative; }
+    .brand { display:flex; align-items:center; gap:9px; padding-right:14px; color:var(--muted); font-weight:800; letter-spacing:.07em; font-size:11px; white-space:nowrap; }
+    .brand-mark { display:grid; place-items:center; width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,var(--blue),var(--purple)); color:white; font-size:17px; }
+    .nav,.friends-nav { display:inline-flex; align-items:center; padding:7px 11px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:13px; white-space:nowrap; }
+    .nav.active,.nav:hover,.friends-nav:hover { background:#38383d; color:var(--text); }
+    .settings-nav { display:none; }
+    main { width:min(100%,1040px); margin:0 auto; padding:24px 20px 40px; flex:1; }
+    .home-layout { display:flex; flex-direction:column; }
+    .home-hero { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .hero-clock { margin:0; line-height:1.04; }
+    .home-date { color:var(--muted); }
+    .weather-slot { width:min(100%,640px); }
+    .home-panel { border:1px solid var(--line); background:var(--panel); border-radius:16px; padding:17px; }
+    .home-search { display:flex; align-items:center; gap:10px; border:1px solid var(--line); background:var(--panel2); }
+    .home-search input { flex:1; min-width:0; padding:9px 0; background:transparent; border:0; outline:none; color:var(--text); }
+    .home-search:focus-within { border-color:var(--blue); }
+    .home-search button { cursor:pointer; color:var(--text); border:1px solid var(--line); padding:9px 16px; }
+    .recent-updates { margin-top:4px; }
+    .recent-updates > h2 { margin:0 0 12px; font-size:21px; }
+    .home-feeds { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+    .home-feed { background:var(--panel); border-color:#3e3e43; min-width:0; }
+    .home-section-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
+    .eyebrow { color:var(--blue); font-size:10px; font-weight:750; letter-spacing:.15em; }
+    .home-section-head h3 { margin:2px 0 0; font-size:19px; }
+    .update-source-link,.mark-feed-read { border:1px solid var(--line); border-radius:8px; background:#ffffff08; color:var(--muted); padding:6px 9px; font-size:12px; text-decoration:none; white-space:nowrap; cursor:pointer; }
+    .update-source-link:hover,.mark-feed-read:hover { color:var(--text); border-color:var(--blue); }
+    .home-update { border:1px solid #45454a; border-left:2px solid #626269; border-radius:12px; background:#353538; padding:14px; }
+    .update-line { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .update-kind,.update-new { border:1px solid var(--line); border-radius:99px; padding:2px 7px; font-size:10px; font-weight:700; color:#b8d9ff; }
+    .update-kind.kind-hotfix { color:#91d8c0; }
+    .update-new[hidden] { display:none; }
+    .home-update time { color:var(--muted); font-size:11px; }
+    .home-update h3 { margin:8px 0 5px; font-size:18px; line-height:1.35; }
+    .home-update a,.feed-history summary { color:#a8caff; text-decoration:none; }
+    .home-update a:hover,.feed-history summary:hover { text-decoration:underline; }
+    .home-update p { font-size:13px; line-height:1.5; }
+    .feed-history { margin-top:14px; border-top:1px solid var(--line); }
+    .feed-history summary { cursor:pointer; padding:10px 0 0; font-size:13px; }
+    .feed-history .history-open,.feed-history[open] .history-closed { display:none; }
+    .feed-history[open] .history-open { display:inline; }
+    .feed-history .home-update { margin-top:8px; }
+    .mark-feed-read { margin-top:10px; }
+    .dashboard-footer { width:min(calc(100% - 40px),1000px); margin:0 auto; border-top:1px solid var(--line); padding:14px 0 20px; }
+    .feed-status { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:7px 10px; color:var(--muted); font-size:12px; }
+    .feed-health { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:99px; padding:3px 9px; }
+    .feed-health::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
+    .feed-health[data-state="healthy"] { color:#91d8c0; border-color:#91d8c055; }
+    .feed-health[data-state="warning"] { color:#f4c47a; border-color:#f4c47a55; }
+    .feed-status a { color:var(--blue); }
+    @media(max-width:760px) { .home-feeds { grid-template-columns:1fr; } }
+    @media(max-width:850px) { aside { padding:6px 12px; } }
+    @media(max-width:520px) { main { padding:18px 14px 28px; } .brand span { display:none; } }
+  </style>
+  <link rel="stylesheet" href="./assets/dashboard-widgets.css">
 </head>
-<body>
-<div class="app">
-  <aside>
-    <div class="brand"><div class="brand-mark">✦</div><span>DASHBOARD</span></div>
-    <div class="nav-label">WORKSPACE</div>
-    <button class="nav active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
-    <div class="nav-label">GAME HUBS</div>
-    <button class="nav" data-page="wow"><span class="ico"><img class="nav-game-icon" src="./assets/wow-official.png" alt=""></span>WoW Forever</button>
-    <button class="nav" data-page="poe"><span class="ico"><img class="nav-game-icon" src="./assets/poe-official.png" alt=""></span>Path of Exile 2</button>
-    <a class="friends-nav" href="./friends-gear.html">♧ Friends gear</a>
+<body class="home-mode">
+  <aside aria-label="Dashboard navigation">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">✦</div><span>DASHBOARD</span></div>
+    <a class="nav active" href="./index.html" aria-current="page">Dashboard</a>
+    <a class="friends-nav" href="./friends-gear.html">Friends gear</a>
     <button type="button" class="settings-nav" id="dashboard-settings-button" aria-label="Dashboard settings" title="Dashboard settings">⚙</button>
-    <div class="nav-label">PERSONAL</div>
-    <div class="side-note">Your personal space for game references, plans, and useful utilities. More tools can be added as you need them.</div>
   </aside>
   <main>
-    <div class="topbar">
-      <div class="eyebrow">PERSONAL GAMING WORKSPACE</div>
-      <div class="profile"><div class="avatar">P</div><span>Player workspace</span></div>
+    <div class="home-layout">
+      <header class="home-hero">
+        <h1 class="hero-clock"><time id="home-clock"></time></h1>
+        <div class="home-date"><span id="home-today"></span></div>
+        <div id="weather-slot" class="weather-slot"></div>
+      </header>
+      <form class="home-search" action="https://www.google.com/search" method="get" role="search">
+        <input type="search" name="q" aria-label="Search the web with Google" placeholder="Search Google…" required>
+        <button type="submit">Search</button>
+      </form>
+      <div id="dashboard-widgets" class="dashboard-widgets"></div>
+      <section class="recent-updates" aria-labelledby="recent-updates-title">
+        <h2 id="recent-updates-title">Recent updates</h2>
+        <div class="home-feeds">
+          <section class="home-panel home-feed" aria-labelledby="home-wow-title">
+            <div class="home-section-head"><div><div class="eyebrow">WORLD OF WARCRAFT</div><h3 id="home-wow-title">Latest updates <span id="game-new-wow" class="update-new" hidden>New</span></h3></div>
+            <a class="update-source-link" href="https://wowforeverclasses.com/updates" target="_blank" rel="noopener noreferrer">All updates ↗</a></div>
+            <div id="home-wow-feed" aria-live="polite"><p>Loading updates…</p></div>
+          </section>
+          <section class="home-panel home-feed" aria-labelledby="home-poe-title">
+            <div class="home-section-head"><div><div class="eyebrow">PATH OF EXILE 2</div><h3 id="home-poe-title">Latest updates <span id="game-new-poe" class="update-new" hidden>New</span></h3></div>
+            <a class="update-source-link" href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener noreferrer">All updates ↗</a></div>
+            <div id="home-poe-feed" aria-live="polite"><p>Loading updates…</p></div>
+          </section>
+        </div>
+      </section>
     </div>
-    <div id="content"></div>
-    <footer>
-      <div class="feed-status">
-        <span class="feed-health" id="feed-health" data-state="unknown" role="status">Checking feed health</span>
-        <span>Last successful check <time id="feeds-checked">Loading…</time></span>
-        <a href="https://github.com/Curzyboi/gaming-toolbox/actions/workflows/deploy-site.yml" target="_blank" rel="noopener noreferrer">Run history ↗</a>
-      </div>
-    </footer>
   </main>
-</div>
-<script>
-const content = document.getElementById('content');
-const navButtons = [...document.querySelectorAll('.nav')];
-const toolSets = {
-  wow: [
-    ['🏆','Pre-BiS / BiS Database','Organize gear targets by slot, source, and priority.','Planned'],
-    ['✦','Talent Builds','Save talent setups and notes for different situations.','Planned'],
-    ['📊','Stat Comparison','Compare equipment and see how your stats change.','Planned'],
-    ['⛏','Profession Tracker','Track profession levels, recipes, and materials.','Planned'],
-    ['🪙','Gold Farming Calculator','Record farming sessions and calculate gold per hour.','Planned']
-  ],
-  poe: [
-    ['🧭','Build Planner','Keep build ideas, goals, and progression notes together.','Planned'],
-    ['◇','Skill Gem Reference','Organize skill and support gem combinations.','Planned'],
-    ['🛡','Equipment Tracker','Record gear, important modifiers, and upgrade targets.','Planned'],
-    ['📈','Currency Tracker','Track currency values and your own trade notes.','Planned'],
-    ['✧','Passive Skill Notes','Save passive tree plans and progression reminders.','Planned'],
-    ['⚒','Crafting Reference','Keep crafting methods and useful recipes handy.','Planned']
-  ]
-};
-function home() {
-  const today = new Intl.DateTimeFormat(undefined, { weekday:'long', month:'long', day:'numeric' }).format(new Date());
-  return `<div class="home-layout">
-    <header class="home-hero">
-      <h1 class="hero-clock"><time id="home-clock"></time></h1>
-      <div class="home-date"><span id="home-today">${today}</span></div>
-      <div id="weather-slot" class="weather-slot"></div>
-    </header>
-    <form class="home-search" action="https://www.google.com/search" method="get" role="search">
-      <input type="search" name="q" aria-label="Search the web with Google" placeholder="Search Google…" required>
-      <button type="submit">Search</button>
-    </form>
-    <div id="dashboard-widgets" class="dashboard-widgets"></div>
-    <div class="home-columns">
-      <h2 class="recent-heading">Recent updates</h2>
-      <div class="home-feeds">
-      <section class="home-panel home-feed" aria-labelledby="home-updates">
-        <div class="home-section-head"><div><div class="eyebrow">WORLD OF WARCRAFT</div><h2 id="home-updates">Latest updates<span id="game-new-wow" class="update-new game-new" hidden>New</span></h2></div>
-        <a class="secondary update-source-link" href="https://wowforeverclasses.com/updates" target="_blank" rel="noopener noreferrer" aria-label="All WoW Forever updates, opens in a new tab">All updates ↗</a></div>
-        <div id="home-wow-feed" aria-live="polite"><p>Loading updates…</p></div>
-      </section>
-      <section class="home-panel home-feed" aria-labelledby="home-poe-updates">
-        <div class="home-section-head"><div><div class="eyebrow">PATH OF EXILE 2</div><h2 id="home-poe-updates">Latest updates<span id="game-new-poe" class="update-new game-new" hidden>New</span></h2></div>
-        <a class="secondary update-source-link" href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener noreferrer" aria-label="All Path of Exile 2 updates, opens in a new tab">All updates ↗</a></div>
-        <div id="home-poe-feed" aria-live="polite"><p>Loading updates…</p></div>
-      </section>
-      </div>
+  <footer class="dashboard-footer">
+    <div class="feed-status">
+      <span class="feed-health" id="feed-health" data-state="unknown" role="status">Checking feed health</span>
+      <span>Last successful check <time id="feeds-checked">Loading…</time></span>
+      <a href="https://github.com/Curzyboi/gaming-toolbox/actions/workflows/deploy-site.yml" target="_blank" rel="noopener noreferrer">Run history ↗</a>
     </div>
-  </div>`;
-}
-async function hydrateHomepage() {
-  updateHomeClock();
-  window.refreshSiteStatus?.();
-  hydratePoeHomepage();
-  const target = document.getElementById('home-wow-feed');
-  if (!target) return;
-  try {
-    const response = await fetch('./wow-forever-updates.json', { cache:'no-store' });
-    if (!response.ok) throw new Error('Unavailable');
-    const items = await response.json();
-    if (!target.isConnected) return;
-    if (!Array.isArray(items) || !items.length) throw new Error('No updates');
-    target.innerHTML = items.slice(0, 3).map(item => {
-      const url = /^https:\/\/worldofwarcraft\.blizzard\.com\/en-us\/news\/\d+$/.test(item.url)
-        ? item.url : 'https://worldofwarcraft.blizzard.com/en-us/content-update-notes';
-      const date = new Date(item.updatedAt);
-      return `<article class="home-update"><time datetime="${escapeHtml(item.updatedAt)}">${Number.isFinite(date.getTime()) ? escapeHtml(date.toLocaleString()) : 'Date unavailable'}</time>
-        <h3><a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} ↗</a></h3>
-        <p>${escapeHtml(item.example || item.summary || '')}</p></article>`;
-    }).join('');
-  } catch {
-    if (target.isConnected) target.innerHTML = '<p>Updates are unavailable. <a href="https://worldofwarcraft.blizzard.com/en-us/content-update-notes" target="_blank" rel="noopener noreferrer">Visit Blizzard notes ↗</a></p>';
-  }
-}
-async function hydratePoeHomepage() {
-  const target = document.getElementById('home-poe-feed');
-  if (!target) return;
-  try {
-    const response = await fetch('./poe2-updates.json', { cache:'no-store' });
-    if (!response.ok) throw new Error('Unavailable');
-    const items = await response.json();
-    if (!target.isConnected) return;
-    if (!Array.isArray(items) || !items.length) throw new Error('No updates');
-    target.innerHTML = items.slice(0, 3).map(item => {
-      const url = /^https:\/\/pathofexile2\.com\/en\/community\/post\/\d+$/.test(item.url)
-        ? item.url : 'https://pathofexile2.com/en/community';
-      const date = new Date(item.updatedAt);
-      return `<article class="home-update"><time datetime="${escapeHtml(item.updatedAt)}">${Number.isFinite(date.getTime()) ? escapeHtml(date.toLocaleString()) : 'Date unavailable'}</time>
-        <h3><a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} ↗</a></h3>
-        <p>${escapeHtml(item.summary || '')}</p></article>`;
-    }).join('');
-  } catch {
-    if (target.isConnected) target.innerHTML = '<p>Updates are unavailable. <a href="https://pathofexile2.com/en/community" target="_blank" rel="noopener noreferrer">Visit PoE 2 community ↗</a></p>';
-  }
-}
-
+  </footer>
+  <script>
+    function updateHomeClock() {
+      const clock = document.getElementById('home-clock');
+      const now = new Date();
+      const preferences = window.dashboardClockPreferences || {};
+      const options = { hour:'numeric', minute:'2-digit' };
+      if (preferences.seconds) options.second = '2-digit';
+      if (preferences.hourCycle === '12' || preferences.hourCycle === '24') options.hour12 = preferences.hourCycle === '12';
+      clock.dateTime = now.toISOString();
+      clock.textContent = new Intl.DateTimeFormat(undefined, options).format(now);
+      document.getElementById('home-today').textContent = new Intl.DateTimeFormat(undefined, {
+        weekday:'long', month:'long', day:'numeric', year:'numeric'
+      }).format(now);
+    }
+    updateHomeClock();
+    setInterval(updateHomeClock, 1000);
+  </script>
+  <script>
+function escapeHtml(s) { return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]); }
 let publishedFeedVersion = '';
 const feedRequests = new WeakMap();
 const feedVisitCutoffs = new Map();
@@ -498,113 +243,17 @@ async function loadGroupedFeed(target, path, game) {
     if (feedRequests.get(target) === request && target.isConnected && !target.dataset.feedSignature) target.innerHTML = '<p>Updates are unavailable right now.</p>';
   }
 }
+
 window.addEventListener('dashboard:deployment', event => {
   publishedFeedVersion = event.detail.builtAt;
-  if (document.body.classList.contains('home-mode')) {
-    loadGroupedFeed(document.getElementById('home-wow-feed'), './wow-forever-updates.json', 'wow');
-    loadGroupedFeed(document.getElementById('home-poe-feed'), './poe2-updates.json', 'poe');
-  } else if (document.getElementById('wow-updates')) {
-    loadWowUpdates();
-  }
-});
-function hydrateHomepage() {
-  startFeedVisit();
-  window.initDashboardWidgets?.();
-  updateHomeClock();
-  window.refreshSiteStatus?.();
   loadGroupedFeed(document.getElementById('home-wow-feed'), './wow-forever-updates.json', 'wow');
-  hydratePoeHomepage();
-}
-function hydratePoeHomepage() {
   loadGroupedFeed(document.getElementById('home-poe-feed'), './poe2-updates.json', 'poe');
-}
-function renderWowUpdates(container, items) {
-  container.innerHTML = renderUpdateGroups(items, 'wow');
-}
-
-function gamePage(game) {
-  const isWow = game === 'wow';
-  const title = isWow ? 'World of Warcraft Forever' : 'Path of Exile 2';
-  const subtitle = isWow ? 'Azeroth toolkit · Character progression and game references' : 'Wraeclast toolkit · Builds, skills, equipment, and crafting';
-  const items = toolSets[game];
-  return `<div class="page-intro"><div class="eyebrow">${isWow?'AZEROTH TOOLKIT':'WRAECLAST TOOLKIT'}</div><h1>${title}</h1><p>${subtitle}</p></div>
-    ${isWow ? '<section aria-labelledby="updates-title"><div class="section-head"><div><h2 id="updates-title">Latest Forever updates</h2><p>Official Blizzard announcements and hotfixes for WoW: Forever.</p></div></div><div id="wow-updates" class="update-list" aria-live="polite"><div class="empty">Loading updates…</div></div><p id="updates-status" style="font-size:11px;margin-top:8px"></p></section>' : ''}
-    ${!isWow ? '<section class="panel"><div class="eyebrow">PATH OF EXILE 2</div><h2>Latest updates</h2><div id="home-poe-feed" aria-live="polite"><p>Loading updates…</p></div><p class="feed-credit">Source: Grinding Gear Games · Official patch notes.</p></section>' : ''}
-    <div class="section-head"><div><h2>Tool collection</h2><p>These are the first tools we'll build. Pick one to help prioritize the next development step.</p></div></div>
-    <div class="tool-grid">${items.map((t,i)=>`<article class="tool"><div class="qico">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p><span class="status">${t[3]}</span></article>`).join('')}</div>
-    <div class="section-head"><div><h2>Game notes</h2><p>Keep useful details for ${title} in one place.</p></div></div>
-    <div class="panel"><div class="field"><label for="${game}-note">New note</label><textarea id="${game}-note" rows="3" placeholder="Add a build idea, gear target, farming route, or reminder..."></textarea></div><button class="primary" onclick="saveNote('${game}')">Save note</button><div id="${game}-saved" class="saved-list">${renderNotes(game)}</div></div>`;
-}
-function getNotes() { try { return JSON.parse(localStorage.getItem('gamingToolboxNotes') || '[]'); } catch { return []; } }
-function renderNotes(scope) {
-  const notes = getNotes().filter(n=>n.scope===scope);
-  if (!notes.length) return '<p style="font-size:12px;margin-top:12px">No notes saved yet.</p>';
-  return notes.map(n=>`<div class="saved-item"><span>${escapeHtml(n.text)}</span><button class="muted-btn" onclick="deleteNote(${n.id},'${scope}')">Delete</button></div>`).join('');
-}
-function escapeHtml(s) { return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function saveNote(scope) {
-  const field = document.getElementById(scope+'-note'); const value = field.value.trim(); if (!value) return;
-  const notes = getNotes(); notes.unshift({id:Date.now(),scope,text:value}); localStorage.setItem('gamingToolboxNotes',JSON.stringify(notes)); field.value=''; document.getElementById(scope+'-saved').innerHTML=renderNotes(scope);
-}
-function deleteNote(id,scope) { const notes=getNotes().filter(n=>n.id!==id); localStorage.setItem('gamingToolboxNotes',JSON.stringify(notes)); document.getElementById(scope+'-saved').innerHTML=renderNotes(scope); }
-function notesPage() {
-  return `<div class="page-intro"><div class="eyebrow">PERSONAL LIBRARY</div><h1>My Notes</h1><p>A shared notebook for reminders, ideas, and things worth remembering across your games.</p></div>
-  <div class="panel"><div class="field"><label for="general-note">New note</label><textarea id="general-note" rows="4" placeholder="Write a reminder, a build idea, a useful link description, or anything else..."></textarea></div><button class="primary" onclick="saveGeneralNote()">Save note</button><div id="general-saved" class="saved-list">${renderNotes('general')}</div></div>
-  <p style="font-size:11px;margin-top:15px">Notes are stored locally in this browser. They do not sync between devices yet.</p>`;
-}
-function saveGeneralNote() { const f=document.getElementById('general-note'); const value=f.value.trim(); if(!value)return; const n=getNotes(); n.unshift({id:Date.now(),scope:'general',text:value}); localStorage.setItem('gamingToolboxNotes',JSON.stringify(n)); f.value=''; document.getElementById('general-saved').innerHTML=renderNotes('general'); }
-function show(page) {
-  document.body.classList.toggle('home-mode', page === 'home');
-  navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  content.innerHTML = page==='home'?home():page==='notes'?notesPage():gamePage(page);
-  if (page === 'wow') loadWowUpdates();
-  if (page === 'home') hydrateHomepage();
-  if (page === 'poe') hydratePoeHomepage();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-async function loadWowUpdates() {
-  const container = document.getElementById('wow-updates');
-  const status = document.getElementById('updates-status');
-  const sources = [
-
-    './wow-forever-updates.json'
-  ];
-  for (const source of sources) {
-    try {
-      const response = await fetch(source, { cache:'no-store', signal:AbortSignal.timeout(12000) });
-      if (!response.ok) throw new Error('Update feed unavailable');
-      const items = await response.json();
-      if (!container.isConnected) return;
-      renderWowUpdates(container, items);
-      status.textContent = 'Source timestamps shown in your local time. Feed refreshes hourly when GitHub Actions runs.';
-      return;
-    } catch { /* Try the bundled copy next. */ }
-  }
-  if (container.isConnected) {
-    container.innerHTML = '<div class="empty">Updates are unavailable right now. <a href="https://worldofwarcraft.blizzard.com/en-us/content-update-notes" target="_blank" rel="noopener noreferrer">Visit Blizzard update notes</a>.</div>';
-    status.textContent = '';
-  }
-}
-function updateHomeClock() {
-  const clock = document.getElementById('home-clock');
-  if (!clock) return;
-  const now = new Date();
-  clock.dateTime = now.toISOString();
-  const preferences = window.dashboardClockPreferences || {};
-  const options = { hour:'numeric', minute:'2-digit' };
-  if (preferences.seconds) options.second = '2-digit';
-  if (preferences.hourCycle === '12' || preferences.hourCycle === '24') options.hour12 = preferences.hourCycle === '12';
-  clock.textContent = new Intl.DateTimeFormat(undefined, options).format(now);
-  const date = document.getElementById('home-today');
-  if (date) date.textContent = new Intl.DateTimeFormat(undefined, {
-    weekday:'long', month:'long', day:'numeric', year:'numeric'
-  }).format(now);
-}
-setInterval(updateHomeClock, 1000);
-navButtons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
-show('home');
+});
+startFeedVisit();
+loadGroupedFeed(document.getElementById('home-wow-feed'), './wow-forever-updates.json', 'wow');
+loadGroupedFeed(document.getElementById('home-poe-feed'), './poe2-updates.json', 'poe');
 </script>
 <script src="./assets/site-updated.js" defer></script>
-<script src="./assets/dashboard-widgets.js" defer></script>
+  <script src="./assets/dashboard-widgets.js" defer></script>
 </body>
 </html>
