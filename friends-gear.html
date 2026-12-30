@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1b">
+  <title>Friends gear · Gaming Toolbox</title>
+  <link rel="stylesheet" href="./assets/friends-gear.css">
+  <script type="module" src="./assets/friends-gear.js"></script>
+</head>
+<body>
+  <header class="top"><a class="brand" href="./index.html"><span>✦</span> GAMING TOOLBOX</a><a href="./index.html">← Dashboard</a></header>
+  <main>
+    <div class="eyebrow">WORLD OF WARCRAFT · FOREVER</div>
+    <h1>Friends gear tracker</h1>
+    <p>Compare equipped gear and follow your group’s progress over time.</p>
+    <div id="status" role="status">Loading tracked characters…</div>
+    <section id="roster" hidden>
+      <div class="filters">
+        <label>Character name <input id="search" type="search" placeholder="Search characters"></label>
+        <label>Class <select id="class-filter"><option value="">All classes</option></select></label>
+        <label>Sort by <select id="sort"><option value="level">Average item level</option><option value="name">Character name</option><option value="class">Class</option></select></label>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+    <section id="detail" hidden></section>
+    <footer>Snapshots are collected daily. Blizzard’s character data may update after logout.</footer>
+  </main>
+</body>
+</html>

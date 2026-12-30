@@ -27,6 +27,9 @@
     .nav:hover,.nav.active { color:white; background:linear-gradient(90deg,rgba(85,167,255,.16),rgba(167,139,250,.09)); }
     .nav.active { box-shadow:inset 2px 0 var(--blue); }
     .nav .ico { width:20px; text-align:center; font-size:17px; }
+    .friends-nav { display:flex; align-items:center; gap:11px; padding:11px 12px; margin:3px 0; border-radius:10px; color:var(--muted); text-decoration:none; white-space:nowrap; }
+    .friends-nav:hover,.friends-nav:focus-visible { color:white; background:rgba(85,167,255,.12); }
+    @media(max-width:850px) { .friends-nav { padding:9px 11px; margin:0; } }
     .side-note { margin:35px 5px 0; padding:14px; border:1px solid var(--line); background:#111a2d; border-radius:13px; color:var(--muted); font-size:12px; }
     main { padding:30px clamp(20px,4vw,58px) 55px; max-width:1500px; width:100%; margin:0 auto; }
     .topbar { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:35px; }
@@ -192,6 +195,7 @@ body.home-mode footer { margin-top:28px; }
     <div class="nav-label">GAME HUBS</div>
     <button class="nav" data-page="wow"><span class="ico"><img class="nav-game-icon" src="./assets/wow-official.png" alt=""></span>WoW Forever</button>
     <button class="nav" data-page="poe"><span class="ico"><img class="nav-game-icon" src="./assets/poe-official.png" alt=""></span>Path of Exile 2</button>
+    <a class="friends-nav" href="./friends-gear.html">♧ Friends gear</a>
     <div class="nav-label">PERSONAL</div>
     <div class="side-note">Your personal space for game references, plans, and useful utilities. More tools can be added as you need them.</div>
   </aside>

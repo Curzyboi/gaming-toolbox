@@ -4,6 +4,7 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { validId } from './friends-gear-core.mjs';
 
 const run = promisify(execFile);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -44,8 +45,23 @@ try {
   // Refuse existing output directories so unrelated files cannot be published.
   await mkdir(output);
   await mkdir(join(output, 'assets'));
-  for (const file of ['index.html', 'assets/wow-official.png', 'assets/poe-official.png']) {
+  for (const file of ['index.html', 'assets/wow-official.png', 'assets/poe-official.png',
+    'friends-gear.html', 'assets/friends-gear.css', 'assets/friends-gear.js']) {
     await copyFile(join(root, file), join(output, file));
+  }
+  const gearDir = 'data/wow-forever-gear';
+  const ids = JSON.parse(await readFile(join(root, gearDir, 'index.json'), 'utf8'));
+  if (!Array.isArray(ids) || ids.length > 100 || ids.some(id => !validId(id)) || new Set(ids).size !== ids.length) {
+    throw new Error('Invalid friends gear index.');
+  }
+  await mkdir(join(output, gearDir), { recursive:true });
+  await copyFile(join(root, gearDir, 'index.json'), join(output, gearDir, 'index.json'));
+  for (const folder of ['characters', 'history']) {
+    await mkdir(join(output, gearDir, folder));
+    for (const id of ids) {
+      const file = join(gearDir, folder, id + '.json');
+      await copyFile(join(root, file), join(output, file));
+    }
   }
   for (const file of ['wow-forever-updates.json', 'poe2-updates.json']) {
     await copyFile(join(staging, file), join(output, file));

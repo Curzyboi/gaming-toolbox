@@ -11,8 +11,11 @@ async function fixture(invalid = false) {
   const root = await mkdtemp(join(tmpdir(), 'toolbox-test-'));
   await mkdir(join(root, 'scripts'));
   await mkdir(join(root, 'assets'));
+  await mkdir(join(root, 'data/wow-forever-gear'), { recursive:true });
   await copyFile(new URL('./build-site.mjs', import.meta.url), join(root, 'scripts/build-site.mjs'));
-  for (const file of ['index.html', 'assets/wow-official.png', 'assets/poe-official.png', 'private.txt']) {
+  await copyFile(new URL('./friends-gear-core.mjs', import.meta.url), join(root, 'scripts/friends-gear-core.mjs'));
+  await writeFile(join(root, 'data/wow-forever-gear/index.json'), '[]');
+  for (const file of ['index.html', 'friends-gear.html', 'assets/friends-gear.css', 'assets/friends-gear.js', 'assets/wow-official.png', 'assets/poe-official.png', 'private.txt']) {
     await writeFile(join(root, file), 'fixture');
   }
   const feeds = [
@@ -30,8 +33,8 @@ test('publishes only allowlisted files', async () => {
   try {
     const site = join(root, 'site');
     await run(process.execPath, [join(root, 'scripts/build-site.mjs'), site]);
-    assert.deepEqual((await readdir(site)).sort(), ['assets','index.html','poe2-updates.json','wow-forever-updates.json']);
-    assert.deepEqual((await readdir(join(site, 'assets'))).sort(), ['poe-official.png','wow-official.png']);
+    assert.deepEqual((await readdir(site)).sort(), ['assets','data','friends-gear.html','index.html','poe2-updates.json','wow-forever-updates.json']);
+    assert.deepEqual((await readdir(join(site, 'assets'))).sort(), ['friends-gear.css','friends-gear.js','poe-official.png','wow-official.png']);
     await assert.rejects(run(process.execPath, [join(root, 'scripts/build-site.mjs'), site]));
   } finally { await rm(root, {recursive:true, force:true}); }
 });
