@@ -1,0 +1,31 @@
+name: Refresh PoE 2 updates
+on:
+  schedule:
+    - cron: '32 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-poe2
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/refresh-poe.mjs
+      - name: Save changed feed
+        run: |
+          if git diff --quiet -- poe2-updates.json; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add poe2-updates.json
+          git commit -m "Refresh PoE 2 updates"
+          git push origin HEAD:main

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "35082",
+    "title": "1.0.1 Hotfix 8",
+    "category": "hotfix",
+    "updatedAt": "2026-12-30T03:43:17.000Z",
+    "summary": "Sevira, Sovereign of Silas' level is now correctly increased by 1 after the first kill.",
+    "url": "https://pathofexile2.com/community/post/35082"
+  },
+  {
+    "id": "33665",
+    "title": "1.0.1 Hotfix 7",
+    "category": "hotfix",
+    "updatedAt": "2026-12-29T03:41:30.000Z",
+    "summary": "Fixed a bug where characters with a corrupted Zalatl's Ire unique could crash on logging in.",
+    "url": "https://pathofexile2.com/community/post/33665"
+  },
+  {
+    "id": "33477",
+    "title": "1.0.1 Hotfix 6",
+    "category": "hotfix",
+    "updatedAt": "2026-12-29T00:23:36.000Z",
+    "summary": "Fixed a bug that allowed non-instance owners to reroll Ritual rewards when playing in couch co-op mode.",
+    "url": "https://pathofexile2.com/community/post/33477"
+  },
+  {
+    "id": "24252",
+    "title": "1.0.1 Patch Notes",
+    "category": "patch_notes",
+    "updatedAt": "2026-12-23T20:34:25.000Z",
+    "summary": "New Support: Toxic Residue.",
+    "url": "https://pathofexile2.com/community/post/24252"
+  },
+  {
+    "id": "12865",
+    "title": "1.0.0c Patch Notes",
+    "category": "patch_notes",
+    "updatedAt": "2026-12-17T00:06:01.000Z",
+    "summary": "Halved the Gold cost for recruiting and upgrading Troops in Endgame.",
+    "url": "https://pathofexile2.com/community/post/12865"
+  },
+  {
+    "id": "8442",
+    "title": "1.0.0b Patch Notes (restartless)",
+    "category": "patch_notes",
+    "updatedAt": "2026-12-14T20:35:49.000Z",
+    "summary": "Fixed a bug where some Troops could become stuck in Catapults in Conquerors battles.",
+    "url": "https://pathofexile2.com/community/post/8442"
+  }
+]
