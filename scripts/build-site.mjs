@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { copyFile, mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,11 +42,12 @@ try {
     if ((await stat(filename)).size > 256 * 1024) throw new Error(`${game} feed is too large.`);
     validate(JSON.parse(await readFile(filename, 'utf8')), game);
   }
+  const feedsCheckedAt = new Date().toISOString();
   // Refuse existing output directories so unrelated files cannot be published.
   await mkdir(output);
   await mkdir(join(output, 'assets'));
   for (const file of ['index.html', 'assets/wow-official.png', 'assets/poe-official.png',
-    'friends-gear.html', 'assets/friends-gear.css', 'assets/friends-gear.js']) {
+    'friends-gear.html', 'assets/friends-gear.css', 'assets/friends-gear.js', 'assets/site-updated.js']) {
     await copyFile(join(root, file), join(output, file));
   }
   const gearDir = 'data/wow-forever-gear';
@@ -66,6 +67,9 @@ try {
   for (const file of ['wow-forever-updates.json', 'poe2-updates.json']) {
     await copyFile(join(staging, file), join(output, file));
   }
+  await writeFile(join(output, 'site-info.json'), JSON.stringify({
+    builtAt: new Date().toISOString(), feedsCheckedAt
+  }) + '\n');
   console.log('Validated public feeds and prepared the Pages artifact.');
 } finally {
   await rm(staging, { recursive: true, force: true });
