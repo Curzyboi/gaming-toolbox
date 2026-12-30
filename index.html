@@ -399,6 +399,8 @@ async function hydratePoeHomepage() {
   }
 }
 
+let publishedFeedVersion = '';
+const feedRequests = new WeakMap();
 const feedVisitCutoffs = new Map();
 function startFeedVisit() {
   for (const game of ['wow', 'poe']) {
@@ -484,19 +486,37 @@ function renderUpdateGroups(items, game, highlightNew = false, compact = false) 
 }
 async function loadGroupedFeed(target, path, game) {
   if (!target) return;
+  const request = (feedRequests.get(target) || 0) + 1;
+  feedRequests.set(target, request);
   try {
-    const response = await fetch(path, { cache:'no-store' });
+    const url = publishedFeedVersion ? path + '?build=' + encodeURIComponent(publishedFeedVersion) : path;
+    const response = await fetch(url, { cache:'no-store', signal:AbortSignal.timeout(12000) });
     if (!response.ok) throw new Error('Feed unavailable');
     const items = await response.json();
-    if (target.isConnected) {
+    if (feedRequests.get(target) !== request) return;
+    if (!Array.isArray(items) || !items.length) throw new Error('Invalid feed');
+    const signature = JSON.stringify(items);
+    if (target.isConnected && target.dataset.feedSignature !== signature) {
+      const historyOpen = target.querySelector('.feed-history')?.open;
       const isDashboard = document.body.classList.contains('home-mode');
       if (isDashboard) updateGameBadge(game, items);
       target.innerHTML = renderUpdateGroups(items, game, isDashboard, isDashboard);
+      target.dataset.feedSignature = signature;
+      if (historyOpen) target.querySelector('.feed-history')?.setAttribute('open', '');
     }
   } catch {
-    if (target.isConnected) target.innerHTML = '<p>Updates are unavailable right now.</p>';
+    if (feedRequests.get(target) === request && target.isConnected && !target.dataset.feedSignature) target.innerHTML = '<p>Updates are unavailable right now.</p>';
   }
 }
+window.addEventListener('dashboard:deployment', event => {
+  publishedFeedVersion = event.detail.builtAt;
+  if (document.body.classList.contains('home-mode')) {
+    loadGroupedFeed(document.getElementById('home-wow-feed'), './wow-forever-updates.json', 'wow');
+    loadGroupedFeed(document.getElementById('home-poe-feed'), './poe2-updates.json', 'poe');
+  } else if (document.getElementById('wow-updates')) {
+    loadWowUpdates();
+  }
+});
 function hydrateHomepage() {
   startFeedVisit();
   updateHomeClock();
