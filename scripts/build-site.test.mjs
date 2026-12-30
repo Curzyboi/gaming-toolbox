@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { copyFile, mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const run = promisify(execFile);
+async function fixture(invalid = false) {
+  const root = await mkdtemp(join(tmpdir(), 'toolbox-test-'));
+  await mkdir(join(root, 'scripts'));
+  await mkdir(join(root, 'assets'));
+  await copyFile(new URL('./build-site.mjs', import.meta.url), join(root, 'scripts/build-site.mjs'));
+  for (const file of ['index.html', 'assets/wow-official.png', 'assets/poe-official.png', 'private.txt']) {
+    await writeFile(join(root, file), 'fixture');
+  }
+  const feeds = [
+    ['refresh-wow.mjs', 'wow-forever-updates.json', 'https://worldofwarcraft.blizzard.com/en-us/news/123'],
+    ['refresh-poe.mjs', 'poe2-updates.json', invalid ? 'https://example.com/evil' : 'https://pathofexile2.com/community/post/123']
+  ];
+  for (const [script, file, url] of feeds) {
+    const data = JSON.stringify([{ title:'Patch', category:'patch', updatedAt:'2026-01-01T00:00:00Z', url }]);
+    await writeFile(join(root, 'scripts', script), `import {writeFile} from 'node:fs/promises'; await writeFile(${JSON.stringify(file)}, ${JSON.stringify(data)});`);
+  }
+  return root;
+}
+test('publishes only allowlisted files', async () => {
+  const root = await fixture();
+  try {
+    const site = join(root, 'site');
+    await run(process.execPath, [join(root, 'scripts/build-site.mjs'), site]);
+    assert.deepEqual((await readdir(site)).sort(), ['assets','index.html','poe2-updates.json','wow-forever-updates.json']);
+    assert.deepEqual((await readdir(join(site, 'assets'))).sort(), ['poe-official.png','wow-official.png']);
+    await assert.rejects(run(process.execPath, [join(root, 'scripts/build-site.mjs'), site]));
+  } finally { await rm(root, {recursive:true, force:true}); }
+});
+test('rejects untrusted feed URLs before creating an artifact', async () => {
+  const root = await fixture(true);
+  try {
+    await assert.rejects(run(process.execPath, [join(root, 'scripts/build-site.mjs'), join(root, 'site')]));
+    assert(!(await readdir(root)).includes('site'));
+  } finally { await rm(root, {recursive:true, force:true}); }
+});

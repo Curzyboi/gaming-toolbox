@@ -1,0 +1,56 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { copyFile, mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, isAbsolute, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const run = promisify(execFile);
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const output = process.argv[2];
+if (!output || !isAbsolute(output)) throw new Error('Supply a new absolute output directory.');
+const staging = await mkdtemp(join(tmpdir(), 'gaming-toolbox-'));
+
+function validate(items, game) {
+  if (!Array.isArray(items) || !items.length || items.length > 30) throw new Error(`Invalid ${game} feed size.`);
+  const allowed = game === 'wow'
+    ? /^https:\/\/worldofwarcraft\.blizzard\.com\/en-us\/news\/\d+$/
+    : /^https:\/\/pathofexile2\.com\/(?:en\/)?community\/post\/\d+$/;
+  for (const item of items) {
+    if (!item || typeof item.title !== 'string' || !item.title.trim() || item.title.length > 300 ||
+        typeof item.url !== 'string' || !allowed.test(item.url) ||
+        typeof item.updatedAt !== 'string' || !Number.isFinite(Date.parse(item.updatedAt)) ||
+        !['hotfix','patch','patch_notes','release'].includes(item.category) ||
+        (item.summary != null && (typeof item.summary !== 'string' || item.summary.length > 5000)) ||
+        (item.example != null && (typeof item.example !== 'string' || item.example.length > 5000))) {
+      throw new Error(`Invalid ${game} update.`);
+    }
+  }
+}
+
+try {
+  // Run the existing fetchers in an isolated directory. Failed fetches never deploy stale data.
+  for (const [script, file, game] of [
+    ['refresh-wow.mjs', 'wow-forever-updates.json', 'wow'],
+    ['refresh-poe.mjs', 'poe2-updates.json', 'poe']
+  ]) {
+    await run(process.execPath, [join(root, 'scripts', script)], {
+      cwd: staging, timeout: 90000, maxBuffer: 1024 * 1024
+    });
+    const filename = join(staging, file);
+    if ((await stat(filename)).size > 256 * 1024) throw new Error(`${game} feed is too large.`);
+    validate(JSON.parse(await readFile(filename, 'utf8')), game);
+  }
+  // Refuse existing output directories so unrelated files cannot be published.
+  await mkdir(output);
+  await mkdir(join(output, 'assets'));
+  for (const file of ['index.html', 'assets/wow-official.png', 'assets/poe-official.png']) {
+    await copyFile(join(root, file), join(output, file));
+  }
+  for (const file of ['wow-forever-updates.json', 'poe2-updates.json']) {
+    await copyFile(join(staging, file), join(output, file));
+  }
+  console.log('Validated public feeds and prepared the Pages artifact.');
+} finally {
+  await rm(staging, { recursive: true, force: true });
+}
