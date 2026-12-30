@@ -12,17 +12,19 @@ const updates = response.feed.contentItems
   .map(item => item.properties)
   .filter(p => p && /^(?:WoW|World of Warcraft): Forever\b/i.test(p.title || ''))
   .filter(p => !/podcast|short story|wow weekly/i.test(p.title))
+  .filter(p => /hotfixes|patch notes|content update|raids now live|forever now live/i.test(p.title))
   .filter(p => /^\d+$/.test(p.newsId || '') && Number.isFinite(Date.parse(p.lastUpdated)))
   .map(p => ({
     id: p.newsId,
     title: p.title,
+    category: /hotfix/i.test(p.title) ? 'hotfix' : /patch notes|content update/i.test(p.title) ? 'patch' : 'release',
     updatedAt: new Date(p.lastUpdated).toISOString(),
     summary: (p.summary || '').trim(),
     url: 'https://worldofwarcraft.blizzard.com/en-us/news/' + p.newsId
   }))
   .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
   .filter((item, i, all) => all.findIndex(x => x.id === item.id) === i)
-  .slice(0, 8);
+  .filter((item, i, all) => all.slice(0, i).filter(x => x.category === item.category).length < 3);
 if (!updates.length) throw new Error('No Forever updates found; keeping existing data');
 // Include a short example from the newest hotfix section when available.
 if (!process.argv[2]) {
