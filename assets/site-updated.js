@@ -14,7 +14,12 @@ function evaluateFeedHealth(checkedAt, run, now = Date.now()) {
   return { state:'healthy', label:'Feeds healthy' };
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { evaluateFeedHealth };
+function isNewDeployment(previous, current) {
+  const before = Date.parse(previous);
+  const after = Date.parse(current);
+  return Number.isFinite(before) && Number.isFinite(after) && after > before;
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { evaluateFeedHealth, isNewDeployment };
 
 let cachedRun = null;
 let cachedRunAt = 0;
@@ -32,14 +37,23 @@ async function latestFeedRun() {
   return cachedRun;
 }
 if (typeof window !== 'undefined') {
+let lastPublishedBuild = null;
 window.refreshSiteStatus = async () => {
   const time = document.getElementById('site-updated');
   const checked = document.getElementById('feeds-checked');
   if (!time && !checked) return;
   try {
-    const response = await fetch('./site-info.json', { cache: 'no-store' });
+    const response = await fetch('./site-info.json?t=' + Date.now(), { cache: 'no-store', signal:AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error('Unavailable');
     const { builtAt, feedsCheckedAt } = await response.json();
+    if (Number.isFinite(Date.parse(builtAt))) {
+      if (isNewDeployment(lastPublishedBuild, builtAt)) {
+        lastPublishedBuild = builtAt;
+        window.dispatchEvent(new CustomEvent('dashboard:deployment', { detail:{ builtAt } }));
+      } else if (!lastPublishedBuild) {
+        lastPublishedBuild = builtAt;
+      }
+    }
     const format = new Intl.DateTimeFormat(undefined, {
       dateStyle: 'medium', timeStyle: 'short'
     });
@@ -79,4 +93,7 @@ window.refreshSiteStatus = async () => {
 };
 window.refreshSiteStatus();
 setInterval(() => { if (document.getElementById('feed-health')) window.refreshSiteStatus(); }, 300000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') window.refreshSiteStatus();
+});
 }
