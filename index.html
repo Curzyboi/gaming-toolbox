@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
-  <title>Gaming Toolbox</title>
+  <title>Dashboard</title>
   <style>
     :root {
       --bg: #090e1b; --panel: #111a2d; --panel2: #17233a;
@@ -91,19 +91,35 @@
     footer { margin-top:45px; color:#65738f; font-size:11px; border-top:1px solid var(--line); padding-top:17px; }
     @media(max-width:850px) { .app{grid-template-columns:1fr} aside{border-right:0;border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:8px;overflow:auto} .brand{padding:0 10px;white-space:nowrap}.nav-label,.side-note{display:none}.nav{width:auto;white-space:nowrap;margin:0;padding:9px 11px}.nav .ico{display:none} main{padding-top:24px} }
     @media(max-width:620px) { .game-grid,.tool-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.topbar{margin-bottom:25px}.profile span:last-child{display:none} }
-  body.home-mode .app { grid-template-columns:1fr; }
+  body.home-mode .app { grid-template-columns:1fr; grid-template-rows:auto 1fr; }
 body.home-mode aside {
-  display:flex; align-items:center; gap:8px; padding:12px max(20px,calc((100vw - 1200px)/2));
+  display:flex; align-items:center; gap:8px; padding:6px max(20px,calc((100vw - 1200px)/2));
   border-right:0; border-bottom:1px solid var(--line); overflow:auto;
 }
 body.home-mode .brand { padding:0 18px 0 0; white-space:nowrap; }
-body.home-mode .nav { width:auto; white-space:nowrap; margin:0; padding:9px 12px; }
+body.home-mode .brand-mark { width:30px; height:30px; border-radius:9px; font-size:17px; }
+body.home-mode .nav { width:auto; white-space:nowrap; margin:0; padding:7px 11px; }
+body.home-mode .friends-nav { margin:0; padding:7px 11px; }
+body.home-mode .nav,body.home-mode .friends-nav {
+  transition:background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+body.home-mode .friends-nav:hover { background:#55a7ff18; }
+.nav:focus-visible,.friends-nav:focus-visible,.home-game:focus-visible {
+  outline:2px solid var(--blue); outline-offset:3px;
+}
 body.home-mode .nav-label,body.home-mode .side-note,body.home-mode .topbar { display:none; }
 body.home-mode main { max-width:1240px; padding:30px 20px 40px; }
 body.home-mode footer { margin-top:28px; }
 .home-hero { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:30px; }
 .home-hero h1 { font-size:clamp(34px,5vw,56px); margin:5px 0; }
+.home-hero p { font-size:15px; line-height:1.6; }
 .home-date { padding:9px 14px; border:1px solid var(--line); border-radius:99px; color:var(--muted); font-size:13px; white-space:nowrap; }
+.home-date time { color:#e4edff; font-variant-numeric:tabular-nums; }
+.home-search { display:flex; align-items:center; gap:10px; max-width:680px; margin:0 0 12px; padding:7px 8px 7px 16px; border:1px solid var(--line); border-radius:14px; background:rgba(17,26,45,.82); }
+.home-search:focus-within { border-color:#68aaff; }
+.home-search input { flex:1; min-width:0; border:0; outline:none; background:transparent; color:#e4edff; font:inherit; padding:9px 0; }
+.home-search button { border:1px solid #55a7ff45; border-radius:9px; background:#55a7ff18; color:#b8d9ff; padding:9px 15px; font:inherit; cursor:pointer; }
+.home-search button:focus-visible { outline:2px solid #68aaff; outline-offset:2px; }
 .home-section-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
 .home-section-head span { color:var(--muted); font-size:12px; }
 .update-source-link { display:inline-block; text-decoration:none; white-space:nowrap; font-size:13px; }
@@ -113,9 +129,11 @@ body.home-mode footer { margin-top:28px; }
   text-align:left; display:flex; align-items:center; gap:16px; padding:19px;
   border:1px solid #55a7ff45; border-radius:16px; color:var(--text);
   background:linear-gradient(120deg,#1c3355,#121c30); min-height:100px;
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
-.home-game:hover { border-color:var(--blue); }
+.home-game:hover { border-color:var(--blue); transform:translateY(-2px); box-shadow:0 7px 20px #0003; }
 .home-game.poe-home { background:linear-gradient(120deg,#312747,#181b31); border-color:#a78bfa45; }
+.home-game.poe-home:hover { border-color:#a78bfa; }
 .home-game-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:14px; background:#ffffff12; font-size:25px; }
 .home-game-icon img { width:38px; height:38px; object-fit:contain; }
 .nav-game-icon { display:block; width:20px; height:20px; object-fit:contain; }
@@ -123,23 +141,59 @@ body.home-mode footer { margin-top:28px; }
 .home-game-info { display:grid; gap:2px; }
 .home-game-info small { font-size:10px; letter-spacing:.14em; color:#a8cbff; font-weight:800; }
 .home-game-info strong { font-size:21px; }
-.home-game-info span { font-size:13px; color:var(--muted); }
+.home-game-info strong { line-height:1.3; }
+.home-game-info > span { font-size:13px; color:var(--muted); }
+.game-new { margin-left:7px; vertical-align:middle; }
+.game-new[hidden] { display:none; }
 .home-arrow { margin-left:auto; color:#b8d9ff; font-size:20px; }
 .home-columns { margin-top:20px; }
 .home-stack,.home-feeds { display:grid; gap:16px; }
 .home-feeds { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
 .feed-credit { margin-top:12px; font-size:11px; color:var(--muted); }
 .feed-credit a { color:#a8d2ff; }
+.feed-status { display:flex; align-items:center; flex-wrap:wrap; gap:7px 10px; margin:0 0 24px; font-size:12px; }
+.feed-health { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:99px; padding:3px 9px; color:#b2bfd5; }
+.feed-health::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
+.feed-health[data-state="healthy"] { color:#87ddba; background:#5eead40c; border-color:#5eead43d; }
+.feed-health[data-state="warning"] { color:#f4c47a; background:#f4c47a0d; border-color:#f4c47a45; }
+.feed-status a { color:#a8d2ff; }
 .home-panel { border:1px solid var(--line); background:rgba(17,26,45,.82); border-radius:16px; padding:20px; }
 .home-panel h2 { margin:3px 0 8px; }
-.home-panel .home-section-head h2 { margin:0; }
+.home-panel .home-section-head h2 { margin:2px 0 0; line-height:1.25; font-size:22px; }
+.home-panel .home-section-head { margin-bottom:15px; }
 .home-update { border-top:1px solid var(--line); padding:15px 0; }
 .home-update:last-child { padding-bottom:0; }
 .home-update time { color:var(--muted); font-size:12px; }
 .home-update h3 { margin:3px 0; }
-.home-update a,.home-links a { color:#a8d2ff; text-decoration:none; }
-.home-update a:hover,.home-links a:hover { text-decoration:underline; }
+.home-update a { color:#a8d2ff; text-decoration:none; }
+.home-update a:hover { text-decoration:underline; }
 .home-update p,.home-muted,.home-char p { font-size:13px; }
+.home-feed [aria-live] > .home-update {
+  border:1px solid #55a7ff40; border-left:3px solid #6aafff;
+  border-radius:12px; padding:15px 16px; margin-top:14px;
+  background:linear-gradient(115deg,#55a7ff12,#ffffff03);
+}
+.home-feed [aria-live] > .update-hotfix {
+  border-color:#5eead42e; border-left-color:#70cbb8;
+  background:linear-gradient(115deg,#5eead40c,#ffffff03);
+}
+.home-feed [aria-live] > .update-release {
+  border-color:#a78bfa45; border-left-color:#a78bfa;
+  background:linear-gradient(115deg,#a78bfa14,#ffffff03);
+}
+.home-feed [aria-live] > .home-update.has-new-update {
+  box-shadow:0 0 0 1px #55a7ff26;
+}
+.home-feed .home-update h3 { font-size:18px; line-height:1.35; margin:9px 0 6px; letter-spacing:-.015em; }
+.home-feed .home-update p { line-height:1.55; color:#aab9d2; }
+.home-feed .home-update time { font-size:11px; }
+.home-feed .update-line { gap:7px 9px; }
+.home-feed .home-update a:focus-visible,.home-feed .mark-feed-read:focus-visible {
+  outline:2px solid var(--blue); outline-offset:3px; border-radius:3px;
+}
+.home-feed .feed-history .home-update { padding:10px 0; }
+.home-feed .feed-history .home-update h3 { font-size:15px; margin:4px 0; }
+.home-feed .mark-feed-read { margin:10px 0 0 auto; }
 .update-group + .update-group { margin-top:17px; }
 .group-title { color:#bdcce4; font-size:13px; font-weight:700; margin:12px 0 8px; }
 .update-line { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
@@ -164,16 +218,11 @@ body.home-mode footer { margin-top:28px; }
 .home-muted,.home-char { margin:7px 0 13px; }
 .home-char strong { font-size:19px; }
 .wow-character-panel { margin-top:20px; }
-.home-links { display:grid; gap:0; }
-.home-quick-links { margin-top:16px; }
-.home-quick-links .home-links { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-.home-links a,.home-links button { display:block; text-align:left; padding:9px 0; border:0; border-bottom:1px solid var(--line); background:transparent; font-size:14px; }
-.home-links button { color:#a8d2ff; border-bottom:0; }
 .home-notes { margin-top:16px; }
 .home-note-line { padding:8px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
 .home-note-line small { color:var(--cyan); margin-right:7px; }
 @media(max-width:760px) {
-  .home-feeds,.home-quick-links .home-links { grid-template-columns:1fr; }
+  .home-feeds { grid-template-columns:1fr; }
   .home-hero { align-items:flex-start; flex-direction:column; }
   body.home-mode .nav .ico { display:none; }
 }
@@ -182,6 +231,44 @@ body.home-mode footer { margin-top:28px; }
   body.home-mode .brand span { display:none; }
   .home-panel { padding:15px; }
 }
+@media(prefers-reduced-motion:reduce) {
+  .home-game,body.home-mode .nav,body.home-mode .friends-nav { transition:none; }
+  .home-game:hover { transform:none; }
+}
+/* Compact homepage layout */
+body.home-mode { background:radial-gradient(ellipse at 50% 0%,#14243d 0%,#0b1527 48%,#0a1221 100%); }
+body.home-mode main { max-width:1040px; padding:24px 20px 32px; }
+.home-layout .home-hero { flex-direction:column; align-items:center; justify-content:center; gap:5px; margin:0 0 15px; }
+.home-layout .home-hero h1 { font-size:24px; letter-spacing:-.035em; margin:0; }
+.home-layout .home-date { padding:0; border:0; font-size:12px; }
+.home-layout .home-search { margin:0 auto 25px; max-width:560px; padding:4px 5px 4px 14px; border-radius:12px; }
+.home-layout .home-search button { padding:7px 13px; border-radius:8px; }
+.home-launcher { margin:0 auto; }
+.home-launcher .home-section-head { justify-content:center; margin-bottom:10px; }
+.home-launcher .home-section-head h2 { font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.home-launcher .home-games { display:grid; grid-template-columns:repeat(3,112px); justify-content:center; gap:10px; }
+.home-launcher .home-game {
+  position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  min-height:92px; gap:5px; padding:10px 5px; border-radius:12px;
+  background:#172338; border:1px solid #91a9d52b; text-decoration:none; text-align:center;
+}
+.home-launcher .home-game:hover { border-color:var(--blue); background:#1d2d46; }
+.home-launcher .home-game.poe-home { background:#211f35; border-color:#a78bfa35; }
+.home-launcher .home-game.poe-home:hover { border-color:#a78bfa; }
+.home-launcher .home-game-icon { width:38px; height:38px; border-radius:9px; background:transparent; }
+.home-launcher .home-game-icon img { width:36px; height:36px; }
+.home-launcher .home-game-info { display:block; }
+.home-launcher .home-game-info strong { font-size:12px; font-weight:650; line-height:1.25; }
+.home-launcher .game-new { position:absolute; top:4px; right:4px; margin:0; padding:1px 4px; font-size:9px; }
+.home-layout .home-columns { margin-top:28px; }
+.home-layout .home-panel { padding:17px; }
+.home-layout .home-panel .home-section-head { margin-bottom:10px; }
+.home-layout .home-panel .home-section-head h2 { font-size:19px; }
+.home-layout .feed-status { justify-content:center; margin:20px 0 0; }
+@media(max-width:420px) {
+  .home-launcher .home-games { grid-template-columns:repeat(3,minmax(0,100px)); }
+  body.home-mode main { padding:18px 14px 28px; }
+}
 
 .nav-game-icon,.home-game-icon img{filter:grayscale(1) brightness(1.3)}
 </style>
@@ -189,7 +276,7 @@ body.home-mode footer { margin-top:28px; }
 <body>
 <div class="app">
   <aside>
-    <div class="brand"><div class="brand-mark">✦</div><span>GAMING TOOLBOX</span></div>
+    <div class="brand"><div class="brand-mark">✦</div><span>DASHBOARD</span></div>
     <div class="nav-label">WORKSPACE</div>
     <button class="nav active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
     <div class="nav-label">GAME HUBS</div>
@@ -205,7 +292,10 @@ body.home-mode footer { margin-top:28px; }
       <div class="profile"><div class="avatar">P</div><span>Player workspace</span></div>
     </div>
     <div id="content"></div>
-    <footer>GAMING TOOLBOX <span style="float:right">Personal project · Your data stays in this browser</span></footer>
+    <footer style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <span>DASHBOARD</span>
+      <span>Website updated <time id="site-updated">Loading…</time></span>
+    </footer>
   </main>
 </div>
 <script>
@@ -232,19 +322,29 @@ function home() {
   const today = new Intl.DateTimeFormat(undefined, { weekday:'long', month:'long', day:'numeric' }).format(new Date());
   return `<div class="home-layout">
     <header class="home-hero">
-      <div><div class="eyebrow">PERSONAL GAMING HOMEPAGE</div>
-      <h1>Gaming Toolbox</h1><p>Your games, updates, and plans in one place.</p></div>
-      <div class="home-date">◷ <span>${today}</span></div>
+      <h1>Dashboard</h1>
+      <div class="home-date">◷ <span id="home-today">${today}</span> · <time id="home-clock"></time></div>
     </header>
-    <section aria-labelledby="home-games">
-      <div class="home-section-head"><h2 id="home-games">My games</h2><span>Game hubs</span></div>
+    <form class="home-search" action="https://www.google.com/search" method="get" role="search">
+      <input type="search" name="q" aria-label="Search the web with Google" placeholder="Search Google…" required>
+      <button type="submit">Search</button>
+    </form>
+    <section class="home-launcher" aria-labelledby="home-games">
+      <div class="home-section-head"><h2 id="home-games">My games</h2></div>
       <div class="home-games">
         <button class="home-game wow-home" onclick="show('wow')">
-          <span class="home-game-icon"><img src="./assets/wow-official.png" alt=""></span><span class="home-game-info"><small>GAME HUB</small><strong>WoW Forever</strong><span>Updates & game references</span></span><span class="home-arrow">→</span>
+          <span class="home-game-icon"><img src="./assets/wow-official.png" alt=""></span><span class="home-game-info"><strong>WoW Forever<span id="game-new-wow" class="update-new game-new" hidden>New</span></strong></span>
         </button>
         <button class="home-game poe-home" onclick="show('poe')">
-          <span class="home-game-icon"><img src="./assets/poe-official.png" alt=""></span><span class="home-game-info"><small>GAME HUB</small><strong>Path of Exile 2</strong><span>Builds, gear & crafting</span></span><span class="home-arrow">→</span>
+          <span class="home-game-icon"><img src="./assets/poe-official.png" alt=""></span><span class="home-game-info"><strong>Path of Exile 2<span id="game-new-poe" class="update-new game-new" hidden>New</span></strong></span>
         </button>
+        <a class="home-game" href="./friends-gear.html">
+          <span class="home-game-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#a8cbff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 3l10 4v8c0 6-4 10-10 14-6-4-10-8-10-14V7z"/><path d="M16 9v12m-5-7h10"/>
+            </svg>
+          </span><span class="home-game-info"><strong>Friends gear</strong></span>
+        </a>
       </div>
     </section>
     <div class="home-columns">
@@ -262,17 +362,16 @@ function home() {
       </section>
       </div>
     </div>
-    <section class="home-panel home-quick-links" aria-labelledby="home-links">
-      <h2 id="home-links">Quick links</h2>
-      <div class="home-links">
-        <a href="https://worldofwarcraft.blizzard.com/en-us/forever/us/armory" target="_blank" rel="noopener noreferrer">WoW Forever Armory ↗</a>
-        <a href="https://worldofwarcraft.blizzard.com/en-us/content-update-notes" target="_blank" rel="noopener noreferrer">WoW update notes ↗</a>
-        <a href="https://www.pathofexile.com/" target="_blank" rel="noopener noreferrer">Path of Exile ↗</a>
-      </div>
-    </section>
+    <div class="feed-status">
+      <span class="feed-health" id="feed-health" data-state="unknown" role="status">Checking feed health</span>
+      <span>Last successful check <time id="feeds-checked">Loading…</time></span>
+      <a href="https://github.com/Curzyboi/gaming-toolbox/actions/workflows/deploy-site.yml" target="_blank" rel="noopener noreferrer">Run history ↗</a>
+    </div>
   </div>`;
 }
 async function hydrateHomepage() {
+  updateHomeClock();
+  window.refreshSiteStatus?.();
   hydratePoeHomepage();
   const target = document.getElementById('home-wow-feed');
   if (!target) return;
@@ -324,16 +423,31 @@ function startFeedVisit() {
     const now = Date.now();
     let previous = 0;
     try {
-      previous = Number(localStorage.getItem(key)) || 0;
-      localStorage.setItem(key, String(now));
+      const sessionKey = 'gamingToolboxFeedSession:' + game;
+      previous = Number(sessionStorage.getItem(sessionKey)) || 0;
+      if (!previous) {
+        previous = Number(localStorage.getItem(key)) || now;
+        sessionStorage.setItem(sessionKey, String(previous));
+        localStorage.setItem(key, String(now));
+      }
     } catch { /* Storage may be disabled. */ }
     feedVisitCutoffs.set(game, previous || now);
   }
 }
+function updateGameBadge(game, items) {
+  const badge = document.getElementById('game-new-' + game);
+  if (!badge) return;
+  const cutoff = feedVisitCutoffs.get(game) || Infinity;
+  badge.hidden = !Array.isArray(items) || !items.some(item => Date.parse(item.updatedAt) > cutoff);
+}
 function markFeedRead(game, button) {
   const now = Date.now();
   feedVisitCutoffs.set(game, now);
-  try { localStorage.setItem('gamingToolboxFeedVisit:' + game, String(now)); } catch {}
+  try {
+    localStorage.setItem('gamingToolboxFeedVisit:' + game, String(now));
+    sessionStorage.setItem('gamingToolboxFeedSession:' + game, String(now));
+  } catch {}
+  updateGameBadge(game, []);
   const feed = button.parentElement;
   feed.querySelectorAll('.update-new').forEach(el => el.remove());
   feed.querySelectorAll('.has-new-update').forEach(el => el.classList.remove('has-new-update'));
@@ -356,7 +470,8 @@ function renderUpdateGroups(items, game, highlightNew = false, compact = false) 
     const date = new Date(item.updatedAt);
     const isNew = highlightNew && date.getTime() > (feedVisitCutoffs.get(game) || Infinity);
     const type = item.category === 'release' ? 'Content release' : item.category === 'hotfix' ? 'Hotfix' : 'Patch';
-    return '<article class="home-update' + (isNew ? ' has-new-update' : '') + '"><div class="update-line">' +
+    const style = type === 'Hotfix' ? 'hotfix' : type === 'Content release' ? 'release' : 'patch';
+    return '<article class="home-update update-' + style + (isNew ? ' has-new-update' : '') + '"><div class="update-line">' +
       (isNew ? '<span class="update-new">New</span>' : '') + '<span class="update-kind ' +
       (type === 'Hotfix' ? 'kind-hotfix' : 'kind-patch') + '">' + type + '</span><time datetime="' +
       escapeHtml(item.updatedAt) + '">' + (Number.isFinite(date.getTime()) ? escapeHtml(format.format(date)) : 'Date unavailable') +
@@ -370,11 +485,11 @@ function renderUpdateGroups(items, game, highlightNew = false, compact = false) 
     const cutoff = feedVisitCutoffs.get(game) || Infinity;
     const hasNew = highlightNew && categorized.some(item => Date.parse(item.updatedAt) > cutoff);
     const historyNew = highlightNew ? history.filter(item => Date.parse(item.updatedAt) > cutoff).length : 0;
-    return (hasNew ? '<button type="button" class="mark-feed-read" onclick="markFeedRead(\'' + game + '\', this)">Mark as read</button>' : '') +
-      article(latest) + (history.length ? '<details class="feed-history"><summary><span class="history-closed">Show history</span>' +
+    return article(latest) + (history.length ? '<details class="feed-history"><summary><span class="history-closed">Show history</span>' +
         '<span class="history-open">Hide history</span> <span class="history-count">(' + history.length + ')</span>' +
         (historyNew ? ' <span class="update-new">' + historyNew + ' new</span>' : '') + '</summary>' +
-        history.map(article).join('') + '</details>' : '');
+        history.map(article).join('') + '</details>' : '') +
+      (hasNew ? '<button type="button" class="mark-feed-read" onclick="markFeedRead(\'' + game + '\', this)">Mark as read</button>' : '');
   }
   const groups = '<div class="update-group"><h3 class="group-title">Major patches &amp; releases</h3>' +
     (major.length ? major.map(article).join('') : '<p class="group-empty">No recent patch or release found in the feed.</p>') + '</div>' +
@@ -391,6 +506,7 @@ async function loadGroupedFeed(target, path, game) {
     const items = await response.json();
     if (target.isConnected) {
       const isDashboard = document.body.classList.contains('home-mode');
+      if (isDashboard) updateGameBadge(game, items);
       target.innerHTML = renderUpdateGroups(items, game, isDashboard, isDashboard);
     }
   } catch {
@@ -399,6 +515,8 @@ async function loadGroupedFeed(target, path, game) {
 }
 function hydrateHomepage() {
   startFeedVisit();
+  updateHomeClock();
+  window.refreshSiteStatus?.();
   loadGroupedFeed(document.getElementById('home-wow-feed'), './wow-forever-updates.json', 'wow');
   hydratePoeHomepage();
 }
@@ -472,8 +590,23 @@ async function loadWowUpdates() {
     status.textContent = '';
   }
 }
+function updateHomeClock() {
+  const clock = document.getElementById('home-clock');
+  if (!clock) return;
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.textContent = new Intl.DateTimeFormat(undefined, {
+    hour:'numeric', minute:'2-digit', second:'2-digit'
+  }).format(now);
+  const date = document.getElementById('home-today');
+  if (date) date.textContent = new Intl.DateTimeFormat(undefined, {
+    weekday:'long', month:'long', day:'numeric'
+  }).format(now);
+}
+setInterval(updateHomeClock, 1000);
 navButtons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
 show('home');
 </script>
+<script src="./assets/site-updated.js" defer></script>
 </body>
 </html>

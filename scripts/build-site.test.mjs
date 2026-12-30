@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { copyFile, mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -15,7 +15,7 @@ async function fixture(invalid = false) {
   await copyFile(new URL('./build-site.mjs', import.meta.url), join(root, 'scripts/build-site.mjs'));
   await copyFile(new URL('./friends-gear-core.mjs', import.meta.url), join(root, 'scripts/friends-gear-core.mjs'));
   await writeFile(join(root, 'data/wow-forever-gear/index.json'), '[]');
-  for (const file of ['index.html', 'friends-gear.html', 'assets/friends-gear.css', 'assets/friends-gear.js', 'assets/wow-official.png', 'assets/poe-official.png', 'private.txt']) {
+  for (const file of ['index.html', 'friends-gear.html', 'assets/friends-gear.css', 'assets/friends-gear.js', 'assets/site-updated.js', 'assets/wow-official.png', 'assets/poe-official.png', 'private.txt']) {
     await writeFile(join(root, file), 'fixture');
   }
   const feeds = [
@@ -33,8 +33,11 @@ test('publishes only allowlisted files', async () => {
   try {
     const site = join(root, 'site');
     await run(process.execPath, [join(root, 'scripts/build-site.mjs'), site]);
-    assert.deepEqual((await readdir(site)).sort(), ['assets','data','friends-gear.html','index.html','poe2-updates.json','wow-forever-updates.json']);
-    assert.deepEqual((await readdir(join(site, 'assets'))).sort(), ['friends-gear.css','friends-gear.js','poe-official.png','wow-official.png']);
+    assert.deepEqual((await readdir(site)).sort(), ['assets','data','friends-gear.html','index.html','poe2-updates.json','site-info.json','wow-forever-updates.json']);
+    assert.deepEqual((await readdir(join(site, 'assets'))).sort(), ['friends-gear.css','friends-gear.js','poe-official.png','site-updated.js','wow-official.png']);
+    const info = JSON.parse(await readFile(join(site, 'site-info.json'), 'utf8'));
+    assert(Number.isFinite(Date.parse(info.feedsCheckedAt)));
+    assert(Date.parse(info.builtAt) >= Date.parse(info.feedsCheckedAt));
     await assert.rejects(run(process.execPath, [join(root, 'scripts/build-site.mjs'), site]));
   } finally { await rm(root, {recursive:true, force:true}); }
 });
