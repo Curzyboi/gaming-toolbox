@@ -69,6 +69,13 @@
     .status.ready { color:#7ce2c4; border-color:#5eead433; background:#5eead40c; }
     .empty { padding:26px; border:1px dashed #53617e66; border-radius:14px; color:var(--muted); font-size:13px; }
     .panel { background:rgba(17,26,45,.8); border:1px solid var(--line); border-radius:15px; padding:19px; }
+    .update-list { display:grid; gap:12px; }
+    .update-card { border:1px solid var(--line); background:rgba(17,26,45,.8); border-radius:14px; padding:18px; }
+    .update-card:first-child { border-color:#55a7ff66; background:linear-gradient(120deg,#172744,#111a2d); }
+    .update-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; color:var(--muted); font-size:12px; }
+    .update-card p { margin:7px 0; font-size:14px; }
+    .update-card a { color:#a8d2ff; font-size:13px; text-decoration:none; }
+    .update-card a:hover { text-decoration:underline; }
     .field { display:flex; flex-direction:column; gap:6px; margin:13px 0; }
     label { color:#b7c4dc; font-size:12px; }
     input,textarea { width:100%; border:1px solid #52617d66; background:#0b1222; border-radius:9px; padding:10px 12px; color:var(--text); outline:none; }
@@ -146,6 +153,7 @@ function gamePage(game) {
   const subtitle = isWow ? 'Azeroth toolkit · Character progression and game references' : 'Wraeclast toolkit · Builds, skills, equipment, and crafting';
   const items = toolSets[game];
   return `<div class="page-intro"><div class="eyebrow">${isWow?'AZEROTH TOOLKIT':'WRAECLAST TOOLKIT'}</div><h1>${title}</h1><p>${subtitle}</p></div>
+    ${isWow ? '<section aria-labelledby="updates-title"><div class="section-head"><div><h2 id="updates-title">Latest Forever updates</h2><p>Official Blizzard announcements and hotfixes for WoW: Forever.</p></div></div><div id="wow-updates" class="update-list" aria-live="polite"><div class="empty">Loading updates…</div></div><p id="updates-status" style="font-size:11px;margin-top:8px"></p></section>' : ''}
     <div class="section-head"><div><h2>Tool collection</h2><p>These are the first tools we'll build. Pick one to help prioritize the next development step.</p></div></div>
     <div class="tool-grid">${items.map((t,i)=>`<article class="tool"><div class="qico">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p><span class="status">${t[3]}</span></article>`).join('')}</div>
     <div class="section-head"><div><h2>Game notes</h2><p>Keep useful details for ${title} in one place.</p></div></div>
@@ -172,7 +180,46 @@ function saveGeneralNote() { const f=document.getElementById('general-note'); co
 function show(page) {
   navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===page));
   content.innerHTML = page==='home'?home():page==='notes'?notesPage():gamePage(page);
+  if (page === 'wow') loadWowUpdates();
   window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderWowUpdates(container, items) {
+  if (!Array.isArray(items) || !items.length) throw new Error('No updates');
+  const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle:'medium', timeStyle:'short' });
+  container.innerHTML = items.map((item, index) => {
+    const date = new Date(item.updatedAt);
+    const url = /^https:\/\/worldofwarcraft\.blizzard\.com\/en-us\/news\/\d+$/.test(item.url) ? item.url : 'https://worldofwarcraft.blizzard.com/en-us/content-update-notes';
+    return `<article class="update-card">
+      <div class="update-meta">${index === 0 ? '<span class="tag">LATEST</span>' : ''}<time datetime="${escapeHtml(item.updatedAt)}">${Number.isFinite(date.getTime()) ? dateFormat.format(date) + ' · Local time' : 'Date unavailable'}</time></div>
+      <h3>${escapeHtml(item.title)}</h3>
+      <p>${escapeHtml(item.summary || 'View the official update notes for details.')}</p>
+      ${item.example ? `<p><strong>Example change</strong> · ${escapeHtml(item.example)}</p>` : ''}
+      <a href="${url}" target="_blank" rel="noopener noreferrer">Read official notes ↗</a>
+    </article>`;
+  }).join('');
+}
+async function loadWowUpdates() {
+  const container = document.getElementById('wow-updates');
+  const status = document.getElementById('updates-status');
+  const sources = [
+    'https://raw.githubusercontent.com/Curzyboi/gaming-toolbox/main/wow-forever-updates.json',
+    './wow-forever-updates.json'
+  ];
+  for (const source of sources) {
+    try {
+      const response = await fetch(source, { cache:'no-store', signal:AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error('Update feed unavailable');
+      const items = await response.json();
+      if (!container.isConnected) return;
+      renderWowUpdates(container, items);
+      status.textContent = 'Source timestamps shown in your local time. Feed refreshes hourly when GitHub Actions runs.';
+      return;
+    } catch { /* Try the bundled copy next. */ }
+  }
+  if (container.isConnected) {
+    container.innerHTML = '<div class="empty">Updates are unavailable right now. <a href="https://worldofwarcraft.blizzard.com/en-us/content-update-notes" target="_blank" rel="noopener noreferrer">Visit Blizzard update notes</a>.</div>';
+    status.textContent = '';
+  }
 }
 navButtons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
 show('home');
