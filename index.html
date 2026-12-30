@@ -93,7 +93,7 @@
     @media(max-width:620px) { .game-grid,.tool-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.topbar{margin-bottom:25px}.profile span:last-child{display:none} }
   body.home-mode .app { grid-template-columns:1fr; grid-template-rows:auto 1fr; }
 body.home-mode aside {
-  display:flex; align-items:center; gap:8px; padding:6px max(20px,calc((100vw - 1200px)/2));
+  display:flex; align-items:center; justify-content:safe center; gap:8px; padding:6px 20px;
   border-right:0; border-bottom:1px solid var(--line); overflow:auto;
 }
 body.home-mode .brand { padding:0 18px 0 0; white-space:nowrap; }
@@ -241,32 +241,32 @@ body.home-mode main { max-width:1040px; padding:24px 20px 32px; }
 .home-layout .home-hero { flex-direction:column; align-items:center; justify-content:center; gap:5px; margin:0 0 15px; }
 .home-layout .home-hero h1 { font-size:24px; letter-spacing:-.035em; margin:0; }
 .home-layout .home-date { padding:0; border:0; font-size:12px; }
-.home-layout .home-search { margin:0 auto 25px; max-width:560px; padding:4px 5px 4px 14px; border-radius:12px; }
+.home-layout .home-search { margin:0 auto 25px; width:min(100%,560px); max-width:560px; padding:4px 5px 4px 14px; border-radius:12px; }
 .home-layout .home-search button { padding:7px 13px; border-radius:8px; }
-.home-launcher { margin:0 auto; }
-.home-launcher .home-section-head { justify-content:center; margin-bottom:10px; }
-.home-launcher .home-section-head h2 { font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-.home-launcher .home-games { display:grid; grid-template-columns:repeat(3,112px); justify-content:center; gap:10px; }
-.home-launcher .home-game {
-  position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center;
-  min-height:92px; gap:5px; padding:10px 5px; border-radius:12px;
-  background:#172338; border:1px solid #91a9d52b; text-decoration:none; text-align:center;
-}
-.home-launcher .home-game:hover { border-color:var(--blue); background:#1d2d46; }
-.home-launcher .home-game.poe-home { background:#211f35; border-color:#a78bfa35; }
-.home-launcher .home-game.poe-home:hover { border-color:#a78bfa; }
-.home-launcher .home-game-icon { width:38px; height:38px; border-radius:9px; background:transparent; }
-.home-launcher .home-game-icon img { width:36px; height:36px; }
-.home-launcher .home-game-info { display:block; }
-.home-launcher .home-game-info strong { font-size:12px; font-weight:650; line-height:1.25; }
-.home-launcher .game-new { position:absolute; top:4px; right:4px; margin:0; padding:1px 4px; font-size:9px; }
-.home-layout .home-columns { margin-top:28px; }
+.home-layout .home-columns { margin-top:0; }
+.home-panel .game-new { margin-left:6px; font-size:10px; letter-spacing:normal; }
 .home-layout .home-panel { padding:17px; }
 .home-layout .home-panel .home-section-head { margin-bottom:10px; }
 .home-layout .home-panel .home-section-head h2 { font-size:19px; }
 .home-layout .feed-status { justify-content:center; margin:20px 0 0; }
+body.home-mode main { display:flex; flex-direction:column; }
+body.home-mode #content,.home-layout { display:flex; flex-direction:column; flex:1; }
+.home-layout .feed-status { margin-top:auto; padding-top:24px; }
+body.home-mode footer { margin-top:16px; }
+body:not(.home-mode) footer .feed-status { display:none; }
+body.home-mode footer { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px; }
+body.home-mode footer .feed-status { display:flex; justify-content:center; margin:0; padding:0; grid-column:2; grid-row:1; }
+.footer-meta { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+body.home-mode .footer-meta { display:contents; }
+.footer-meta span:first-child { grid-column:1; grid-row:1; }
+.footer-meta span:last-child { grid-column:3; grid-row:1; text-align:right; }
+@media(max-width:760px) {
+  body.home-mode footer { grid-template-columns:1fr 1fr; }
+  body.home-mode footer .feed-status { grid-column:1 / -1; grid-row:1; }
+  .footer-meta span:first-child,.footer-meta span:last-child { grid-row:2; }
+  .footer-meta span:last-child { grid-column:2; }
+}
 @media(max-width:420px) {
-  .home-launcher .home-games { grid-template-columns:repeat(3,minmax(0,100px)); }
   body.home-mode main { padding:18px 14px 28px; }
 }
 
@@ -292,9 +292,16 @@ body.home-mode main { max-width:1040px; padding:24px 20px 32px; }
       <div class="profile"><div class="avatar">P</div><span>Player workspace</span></div>
     </div>
     <div id="content"></div>
-    <footer style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <footer>
+      <div class="feed-status">
+        <span class="feed-health" id="feed-health" data-state="unknown" role="status">Checking feed health</span>
+        <span>Last successful check <time id="feeds-checked">Loading…</time></span>
+        <a href="https://github.com/Curzyboi/gaming-toolbox/actions/workflows/deploy-site.yml" target="_blank" rel="noopener noreferrer">Run history ↗</a>
+      </div>
+      <div class="footer-meta">
       <span>DASHBOARD</span>
       <span>Website updated <time id="site-updated">Loading…</time></span>
+      </div>
     </footer>
   </main>
 </div>
@@ -329,43 +336,20 @@ function home() {
       <input type="search" name="q" aria-label="Search the web with Google" placeholder="Search Google…" required>
       <button type="submit">Search</button>
     </form>
-    <section class="home-launcher" aria-labelledby="home-games">
-      <div class="home-section-head"><h2 id="home-games">My games</h2></div>
-      <div class="home-games">
-        <button class="home-game wow-home" onclick="show('wow')">
-          <span class="home-game-icon"><img src="./assets/wow-official.png" alt=""></span><span class="home-game-info"><strong>WoW Forever<span id="game-new-wow" class="update-new game-new" hidden>New</span></strong></span>
-        </button>
-        <button class="home-game poe-home" onclick="show('poe')">
-          <span class="home-game-icon"><img src="./assets/poe-official.png" alt=""></span><span class="home-game-info"><strong>Path of Exile 2<span id="game-new-poe" class="update-new game-new" hidden>New</span></strong></span>
-        </button>
-        <a class="home-game" href="./friends-gear.html">
-          <span class="home-game-icon" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#a8cbff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 3l10 4v8c0 6-4 10-10 14-6-4-10-8-10-14V7z"/><path d="M16 9v12m-5-7h10"/>
-            </svg>
-          </span><span class="home-game-info"><strong>Friends gear</strong></span>
-        </a>
-      </div>
-    </section>
     <div class="home-columns">
       <div class="home-feeds">
       <section class="home-panel home-feed" aria-labelledby="home-updates">
-        <div class="home-section-head"><div><div class="eyebrow">WORLD OF WARCRAFT</div><h2 id="home-updates">Latest updates</h2></div>
+        <div class="home-section-head"><div><div class="eyebrow">WORLD OF WARCRAFT</div><h2 id="home-updates">Latest updates<span id="game-new-wow" class="update-new game-new" hidden>New</span></h2></div>
         <a class="secondary update-source-link" href="https://wowforeverclasses.com/updates" target="_blank" rel="noopener noreferrer" aria-label="All WoW Forever updates, opens in a new tab">All updates ↗</a></div>
         <div id="home-wow-feed" aria-live="polite"><p>Loading updates…</p></div>
       </section>
       <section class="home-panel home-feed" aria-labelledby="home-poe-updates">
-        <div class="home-section-head"><div><div class="eyebrow">PATH OF EXILE 2</div><h2 id="home-poe-updates">Latest updates</h2></div>
+        <div class="home-section-head"><div><div class="eyebrow">PATH OF EXILE 2</div><h2 id="home-poe-updates">Latest updates<span id="game-new-poe" class="update-new game-new" hidden>New</span></h2></div>
         <a class="secondary update-source-link" href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener noreferrer" aria-label="All Path of Exile 2 updates, opens in a new tab">All updates ↗</a></div>
         <div id="home-poe-feed" aria-live="polite"><p>Loading updates…</p></div>
         <p class="feed-credit">Source · <a href="https://pathofexile2.com/community/patch-notes" target="_blank" rel="noopener noreferrer">Official PoE 2 patch notes ↗</a></p>
       </section>
       </div>
-    </div>
-    <div class="feed-status">
-      <span class="feed-health" id="feed-health" data-state="unknown" role="status">Checking feed health</span>
-      <span>Last successful check <time id="feeds-checked">Loading…</time></span>
-      <a href="https://github.com/Curzyboi/gaming-toolbox/actions/workflows/deploy-site.yml" target="_blank" rel="noopener noreferrer">Run history ↗</a>
     </div>
   </div>`;
 }
