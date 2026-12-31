@@ -116,3 +116,80 @@ body.home-mode .brand-mark { width:26px; height:26px; box-shadow:none; }
 @media(max-width:850px) {
   body.home-mode .settings-nav { position:static; transform:none; flex-shrink:0; }
 }
+
+/* Daily photo backgrounds and translucent surfaces */
+.dashboard-backdrop {
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-position:center; background-size:cover; background-repeat:no-repeat;
+  opacity:0; transition:opacity .35s ease;
+}
+.dashboard-backdrop::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg,rgba(15,18,24,.56),rgba(16,19,25,.66) 65%,rgba(15,18,24,.76));
+}
+body.photo-background .dashboard-backdrop { opacity:1; }
+body.home-mode > :not(.dashboard-backdrop) { position:relative; z-index:1; }
+body.photo-background > aside {
+  background:rgba(27,30,36,.62); border-color:rgba(255,255,255,.17);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+}
+body.photo-background .home-layout .home-feed,
+body.photo-background .home-layout .home-search,
+body.photo-background .forecast-tile,
+body.photo-background #dashboard-widgets .shortcut-icon,
+body.photo-background .widget-dialog {
+  background:rgba(34,38,46,.65); border-color:rgba(255,255,255,.20);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 8px 28px rgba(0,0,0,.15);
+}
+body.photo-background .home-feed [aria-live] > .home-update {
+  background:rgba(47,51,60,.55); border-color:rgba(255,255,255,.20);
+  border-left-color:rgba(174,205,255,.75);
+}
+body.photo-background .hero-clock,
+body.photo-background .home-date,
+body.photo-background .weather-slot,
+body.photo-background .recent-updates > h2,
+body.photo-background .feed-status {
+  text-shadow:0 1px 8px rgba(0,0,0,.85);
+}
+body.photo-background .dashboard-footer { border-color:rgba(255,255,255,.24); }
+.photo-credits { color:var(--muted); font-size:12px; }
+.photo-credits summary { cursor:pointer; }
+.photo-credits p { margin:5px 0; }
+.photo-credits a { color:var(--blue); }
+@media(prefers-reduced-motion:reduce) {
+  .dashboard-backdrop { transition:none; }
+}
+
+/* Soft, landscape-inspired colors for the homepage */
+body.home-mode {
+  --text:#f1eee7;
+  --muted:#c2bfb6;
+  --blue:#bed3c3;
+  --purple:#bdb4a4;
+  --cyan:#a8cbb8;
+  --line:rgba(229,222,207,.18);
+}
+body.home-mode .hero-clock,
+body.home-mode .weather-temp { color:var(--text); }
+body.home-mode .home-date,
+body.home-mode .weather-description { color:#d8d3c8; }
+body.home-mode .eyebrow,
+body.home-mode .home-update a,
+body.home-mode .feed-history summary,
+body.home-mode .feed-status a,
+body.home-mode .photo-credits a { color:var(--blue); }
+body.home-mode .update-kind,
+body.home-mode .update-new { color:#d6c6aa; }
+body.home-mode .update-kind.kind-hotfix,
+body.home-mode .feed-health[data-state="healthy"] { color:var(--cyan); }
+body.home-mode .feed-health[data-state="warning"],
+body.home-mode .widget-error { color:#e7c28d; }
+body.home-mode .home-update.has-new-update { border-color:var(--blue); }
+body.home-mode .widget-dialog label,
+body.home-mode .widget-input { color:var(--text); }
+body.home-mode .widget-dialog::backdrop { background:rgba(20,19,17,.65); }
+body.photo-background .home-feed [aria-live] > .home-update {
+  border-left-color:rgba(190,211,195,.72);
+}

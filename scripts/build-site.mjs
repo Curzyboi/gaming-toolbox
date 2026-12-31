@@ -48,8 +48,22 @@ try {
   await mkdir(join(output, 'assets'));
   for (const file of ['index.html', 'assets/wow-official.png', 'assets/poe-official.png',
     'friends-gear.html', 'assets/friends-gear.css', 'assets/friends-gear.js', 'assets/site-updated.js',
-    'assets/dashboard-widgets.css', 'assets/dashboard-widgets.js']) {
+    'assets/dashboard-widgets.css', 'assets/dashboard-widgets.js', 'assets/dashboard-background.js']) {
     await copyFile(join(root, file), join(output, file));
+  }
+  const backgroundDir = 'assets/backgrounds';
+  const photos = JSON.parse(await readFile(join(root, backgroundDir, 'credits.json'), 'utf8'));
+  if (!Array.isArray(photos) || !photos.length || photos.length > 30 ||
+      photos.some(p => !p || !/^[a-z0-9-]+\.jpg$/.test(p.file) ||
+        typeof p.title !== 'string' || typeof p.author !== 'string' ||
+        typeof p.license !== 'string' ||
+        ![p.source, p.licenseUrl].every(u => typeof u === 'string' && u.startsWith('https://'))) ||
+      new Set(photos.map(p => p.file)).size !== photos.length) {
+    throw new Error('Invalid background photo credits.');
+  }
+  await mkdir(join(output, backgroundDir));
+  for (const file of ['credits.json', ...photos.map(p => p.file)]) {
+    await copyFile(join(root, backgroundDir, file), join(output, backgroundDir, file));
   }
   const gearDir = 'data/wow-forever-gear';
   const ids = JSON.parse(await readFile(join(root, gearDir, 'index.json'), 'utf8'));
