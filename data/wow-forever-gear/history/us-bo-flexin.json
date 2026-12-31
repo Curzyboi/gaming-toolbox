@@ -178,5 +178,185 @@
         "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135026.jpg"
       }
     ]
+  },
+  {
+    "id": "us-bo-flexin",
+    "slug": "bo-flexin",
+    "region": "us",
+    "name": "Bo Flexin",
+    "className": "Shaman",
+    "level": 60,
+    "portrait": "https://render.worldofwarcraft.com/forever-us/character/6934/197/7070917-avatar.jpg",
+    "totalItemLevel": null,
+    "averageItemLevel": null,
+    "knownItemLevels": 0,
+    "countedSlots": 16,
+    "reportedEquippedItemLevel": null,
+    "lastLoginAt": "2026-12-31T02:31:49.000Z",
+    "updatedAt": "2026-12-31T12:43:09.449Z",
+    "items": [
+      {
+        "slot": "HEAD",
+        "slotName": "Head",
+        "id": 20134,
+        "name": "Skyfury Helm",
+        "itemLevel": null,
+        "quality": "epic",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133159.jpg"
+      },
+      {
+        "slot": "NECK",
+        "slotName": "Neck",
+        "id": 15411,
+        "name": "Mark of Fordring",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133440.jpg"
+      },
+      {
+        "slot": "SHOULDER",
+        "slotName": "Shoulders",
+        "id": 16669,
+        "name": "Pauldrons of Elements",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135060.jpg"
+      },
+      {
+        "slot": "SHIRT",
+        "slotName": "Shirt",
+        "id": 154,
+        "name": "Primitive Mantle",
+        "itemLevel": null,
+        "quality": "common",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133766.jpg"
+      },
+      {
+        "slot": "CHEST",
+        "slotName": "Chest",
+        "id": 252484,
+        "name": "Timbermaw Tunic",
+        "itemLevel": null,
+        "quality": "epic",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132715.jpg"
+      },
+      {
+        "slot": "WAIST",
+        "slotName": "Waist",
+        "id": 227018,
+        "name": "Girdle of The Five Thunders",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132505.jpg"
+      },
+      {
+        "slot": "LEGS",
+        "slotName": "Legs",
+        "id": 15065,
+        "name": "Warbear Woolies",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134706.jpg"
+      },
+      {
+        "slot": "FEET",
+        "slotName": "Feet",
+        "id": 10846,
+        "name": "Bloodshot Greaves",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132535.jpg"
+      },
+      {
+        "slot": "WRIST",
+        "slotName": "Wrist",
+        "id": 227017,
+        "name": "Bands of The Five Thunders",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132601.jpg"
+      },
+      {
+        "slot": "HANDS",
+        "slotName": "Hands",
+        "id": 14615,
+        "name": "Bloodmail Gauntlets",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132960.jpg"
+      },
+      {
+        "slot": "FINGER_1",
+        "slotName": "Ring 1",
+        "id": 17713,
+        "name": "Blackstone Ring",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133359.jpg"
+      },
+      {
+        "slot": "FINGER_2",
+        "slotName": "Ring 2",
+        "id": 272406,
+        "name": "Channeler's Ring",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133366.jpg"
+      },
+      {
+        "slot": "TRINKET_1",
+        "slotName": "Trinket 1",
+        "id": 13965,
+        "name": "Blackhand's Breadth",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133604.jpg"
+      },
+      {
+        "slot": "TRINKET_2",
+        "slotName": "Trinket 2",
+        "id": 13209,
+        "name": "Seal of the Dawn",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133612.jpg"
+      },
+      {
+        "slot": "BACK",
+        "slotName": "Back",
+        "id": 272414,
+        "name": "Howler's Furs",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133762.jpg"
+      },
+      {
+        "slot": "MAIN_HAND",
+        "slotName": "Main Hand",
+        "id": 280018,
+        "name": "Hammer of Thundering Hooves",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133477.jpg"
+      },
+      {
+        "slot": "RANGED",
+        "slotName": "Ranged",
+        "id": 22395,
+        "name": "Totem of Rage",
+        "itemLevel": null,
+        "quality": "rare",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134919.jpg"
+      },
+      {
+        "slot": "TABARD",
+        "slotName": "Tabard",
+        "id": 5976,
+        "name": "Guild Tabard",
+        "itemLevel": null,
+        "quality": "common",
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135026.jpg"
+      }
+    ]
   }
 ]
